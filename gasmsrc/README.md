@@ -1,29 +1,14 @@
-# Defender (1981) by Eugene Jarvis, Larry DeMar and Sam Dicker
+# Building Defender with Gazm
 
-## Build Instructions
+Run `gazm build` at the repository root with Gazm 0.12.2. The main and sound targets
+produce eleven 6809 images and one 6800 image in `roms/`. The original build in the
+parent Makefile remains available separately.
 
-### Build Requirements
-* Rust
-
-### Build the assembler toolchain
-We use [`gazm`](https://github.com/gazliddon/gazm) to assemble the main game source and [`vasm`](http://www.compilers.de/vasm.html) to compile the sound module. 
-
-First you must run the following to set up the git submodules containing the assembler toolchain:
-
-```sh
-git submodule init
-git submodule update
-```
-
-Now you can build the toolchain, as follows:
-
-```sh
-cd vasm-mirror
-make CPU=6800 SYNTAX=oldstyle
-cd ..
-cd gazm
-rustup run nightly build --release
-cd ..
-```
-### Build Defender
-
+- `main.gazm` loads the macros and physical ROM offsets before `roms.src` selects
+  each bank. The main code uses separate scopes for overlapping logical addresses.
+- `sound.gazm` assembles `vsndrm1.src`. Its RAM overlays start at the same
+  origin. The documented rounding correction from the parent Makefile is
+  encoded directly in the table so the output needs no postprocessing.
+- `make -C gasmsrc` from the repository root builds and verifies every output
+  against the original Makefile's checksums. Set `GAZM` to an absolute path
+  to test another build of the assembler.

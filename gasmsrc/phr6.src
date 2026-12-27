@@ -161,16 +161,16 @@ SCANER  EQU    $3000+SCANH      ;SCANNER
 * CMOS RAM ALLOCATION
 *
         ORG    CMOS
-DIPFLG  RMB    1                ;DIPSW SET FLAG
-SLOT1   RMB    4                ;LEFT COIN TOTAL
-SLOT2   RMB    4                ;CENTER COIN TOTAL
-SLOT3   RMB    4                ;RIGHT COIN TOTAL
-TOTPDC  RMB    4                ;TOTAL PAID CREDITS
-TOTRPL  RMB    4                ;TOTAL REPLAYS
-BLLTIM  RMB    4                ;BALL TIME IN MINS
-BLLCNT  RMB    4                ;TOTAL "BALLS" PLAYED
+DIPFLG: RMB    1                ;DIPSW SET FLAG
+SLOT1:  RMB    4                ;LEFT COIN TOTAL
+SLOT2:  RMB    4                ;CENTER COIN TOTAL
+SLOT3:  RMB    4                ;RIGHT COIN TOTAL
+TOTPDC: RMB    4                ;TOTAL PAID CREDITS
+TOTRPL: RMB    4                ;TOTAL REPLAYS
+BLLTIM: RMB    4                ;BALL TIME IN MINS
+BLLCNT: RMB    4                ;TOTAL "BALLS" PLAYED
 CMSDEF  EQU    *
-CRHSTD  RMB    12               ;FOR ALL TIME HSTD
+CRHSTD: RMB    12               ;FOR ALL TIME HSTD
         RMB    12               ;ALL TIME #2
         RMB    12
         RMB    12
@@ -179,20 +179,20 @@ CRHSTD  RMB    12               ;FOR ALL TIME HSTD
         RMB    12
         RMB    12
 CREDST  EQU    *                ;CREDITS BACKUP
-DIPSW   RMB    2                ;DIPSW FUNCTIONS WHEN DIPFLG SET
+DIPSW:  RMB    2                ;DIPSW FUNCTIONS WHEN DIPFLG SET
         ORG    CMOS+$7F         ;PUT IT ACCROSS BOUNDARY
-CMOSCK  RMB    2                ;FOR BOUNDARY BYTE
-REPLAY  RMB    4                ;REPLAY LEVEL
-NSHIP   RMB    2                ;# OF SHIPS/GAME
-COINSL  RMB    2                ;FOR COINAGE SELECT MODE
-SLOT1M  RMB    2                ;LEFT COIN MULT
-SLOT2M  RMB    2                ;CENTER COIN MULT
-SLOT3M  RMB    2                ;RIGHT COIN MULT
-CUNITC  RMB    2                ;COIN UNITS PER CREDIT
-CUNITB  RMB    2                ;COIN UNITS FOR BONUS
-MINUNT  RMB    2                ;MINIMUM  REQD
-FREEPL  RMB    2                ;FREE PLAY MODE
-GA1     RMB    2                ;GAME ADJUSTS - 1 DIFFICULTY
+CMOSCK: RMB    2                ;FOR BOUNDARY BYTE
+REPLAY: RMB    4                ;REPLAY LEVEL
+NSHIP:  RMB    2                ;# OF SHIPS/GAME
+COINSL: RMB    2                ;FOR COINAGE SELECT MODE
+SLOT1M: RMB    2                ;LEFT COIN MULT
+SLOT2M: RMB    2                ;CENTER COIN MULT
+SLOT3M: RMB    2                ;RIGHT COIN MULT
+CUNITC: RMB    2                ;COIN UNITS PER CREDIT
+CUNITB: RMB    2                ;COIN UNITS FOR BONUS
+MINUNT: RMB    2                ;MINIMUM  REQD
+FREEPL: RMB    2                ;FREE PLAY MODE
+GA1:    RMB    2                ;GAME ADJUSTS - 1 DIFFICULTY
         RMB    2                ;2 DIFFICULTY CEILING
         RMB    2                ;3 BGSND
         RMB    2                ;4 RESTORE WAVE #
@@ -206,105 +206,105 @@ GA1     RMB    2                ;GAME ADJUSTS - 1 DIFFICULTY
 *EXPLOSION RAM ALLOCATION
 *
         ORG    $9C00
-RAMALS  RMB    RAMEND-RAMALS
+RAMALS: RMB    RAMEND-RAMALS
 *
 *BASE PAGE RAM AREA
 *
         ORG    RAM
-BGSAV   RMB    32               ;RESERVED FOR TERRAIN
-BGL     RMB    2                ;TERRAIN LEFT POINTER
-BGLX    RMB    2                ;OLD TERRAIN LEFT
-GTIME   RMB    1                ;GAME TIMER
-PDFLG   RMB    1                ;SPACE HOLDER PLAYER DIED
-PCRAM   RMB    16               ;PSEUDO COLOR RAM
-MAPCR   RMB    1                ;current MAPC copy
-CREDIT  RMB    1
-CUNITS  RMB    1
-BUNITS  RMB    1
+BGSAV:  RMB    32               ;RESERVED FOR TERRAIN
+BGL:    RMB    2                ;TERRAIN LEFT POINTER
+BGLX:   RMB    2                ;OLD TERRAIN LEFT
+GTIME:  RMB    1                ;GAME TIMER
+PDFLG:  RMB    1                ;SPACE HOLDER PLAYER DIED
+PCRAM:  RMB    16               ;PSEUDO COLOR RAM
+MAPCR:  RMB    1                ;current MAPC copy
+CREDIT: RMB    1
+CUNITS: RMB    1
+BUNITS: RMB    1
 
-TEMP1A  RMB    1
-TEMP1B  RMB    1
-TEMP1C  RMB    1
-TEMP2A  RMB    2
-TEMP2B  RMB    2
-TEMP2C  RMB    2
-TEMP2D  RMB    2
-TEMP2E  RMB    2
-ASBUFF  RMB    1                ;ADVANCE SWITCH WITH AUTO BUFFER
-ASLAST  RMB    1                ;ADVANCE SWITCH WITH AUTO LAST POSITION
-ASCNTR  RMB    1                ;ADVANCE SWITCH WITH AUTO COUNTER
-CURSR2  RMB    2                ;USER CURSER
-CHARSP  RMB    1                ;HORIZONTAL SPACE BETWEEN CHARACTERS(TEXT ROUTINE)
-LINESP  RMB    1                ;VERTICAL SPACING BETWEEN LINE CENTERS(TEXT ROUTINE)
-TOPL    RMB    2                ;TOP LEFT ADDRESS(TEXT ROUTINE)
-CURSER  RMB    2                ;CURSER ADDRESS(TEXT ROUTINE)
-MESPT   RMB    2                ;MESSAGE POINTER(TEXT ROUTINE)
-WORDPT  RMB    2                ;WORD POINTER(TEXT ROUTINE)
-MESEND  RMB    2                ;MESSAGE END(TEXT ROUTINE)
-SPACEF  RMB    1                ;SPACE FLAG(TEST ROUTINE)
-NUMBER  RMB    2                ;NUMBER(NUMBER ROUTINE)
+TEMP1A: RMB    1
+TEMP1B: RMB    1
+TEMP1C: RMB    1
+TEMP2A: RMB    2
+TEMP2B: RMB    2
+TEMP2C: RMB    2
+TEMP2D: RMB    2
+TEMP2E: RMB    2
+ASBUFF: RMB    1                ;ADVANCE SWITCH WITH AUTO BUFFER
+ASLAST: RMB    1                ;ADVANCE SWITCH WITH AUTO LAST POSITION
+ASCNTR: RMB    1                ;ADVANCE SWITCH WITH AUTO COUNTER
+CURSR2: RMB    2                ;USER CURSER
+CHARSP: RMB    1                ;HORIZONTAL SPACE BETWEEN CHARACTERS(TEXT ROUTINE)
+LINESP: RMB    1                ;VERTICAL SPACING BETWEEN LINE CENTERS(TEXT ROUTINE)
+TOPL:   RMB    2                ;TOP LEFT ADDRESS(TEXT ROUTINE)
+CURSER: RMB    2                ;CURSER ADDRESS(TEXT ROUTINE)
+MESPT:  RMB    2                ;MESSAGE POINTER(TEXT ROUTINE)
+WORDPT: RMB    2                ;WORD POINTER(TEXT ROUTINE)
+MESEND: RMB    2                ;MESSAGE END(TEXT ROUTINE)
+SPACEF: RMB    1                ;SPACE FLAG(TEST ROUTINE)
+NUMBER: RMB    2                ;NUMBER(NUMBER ROUTINE)
 
-ROMPTR  RMB    2                ;ROM TABLE POINTER(COMPREHENSIVE ROM TEST)
-TIMER   RMB    1                ;FIRQ TIMER
-OVCNT   RMB    1
-ACTIVE  RMB    2                ;POINTER TO LIST OF CURRENTLY ACTIVE (SLEEPING) PROCS.
-FREE    RMB    2                ;POINTER TO LIST OF UNALLOCATED PROCESS SLEEP SPACE.
-CRPROC  RMB    2                ;POINTER TO SLEEP AREA OF CURRENTLY EXECUTING PROCESS.
-OPTR    RMB    2                ;OBJECT LIST POINTER
-OFREE   RMB    2                ;FREE LIST POINTER
-SPFREE  RMB    2                ;SUPER PROCESS FREE LIST
-IPTR    RMB    2                ;INACITVE OBJECT LIST PTR
-SPTR    RMB    2                ;SHELL LIST POINTER
-ITEMP   RMB    2                ;INTERUPT TEMP
-ITEMP2  RMB    2
-XTEMP   RMB    2                ;SAVE AREA FOR QUICK TEMPORARY
-XTEMP2  RMB    2
-TEMP48  RMB    2                ;OUTPUT ROUTINE TEMP
-PIA01   RMB    1
-PIA02   RMB    1
-PIA21   RMB    1                ;N-1 PIA2
-PIA22   RMB    1                ;N-2 PIA2
-PIA31   RMB    1                ;N-1 PIA3
-SLMCNT  RMB    1                ;SLAM,COIN DEBOUNCERS
-LCCNT   RMB    1
-RCCNT   RMB    1
-CCCNT   RMB    1
-SWPROC  RMB    8                ;SWITCH SCAN TEMP
-SCRFLG  RMB    1                ;PLAYER SCORE FLAG
-CURPLR  RMB    1                ;CURRENT
-PLRCNT  RMB    1                ;NUMBER OF PLAYERS
-PLRX    RMB    2                ;CURRENT PLAYER INDEX STORE
-IRQHK   RMB    3                ;IRQ RAM VECTOR
-IFLG    RMB    1                ;IRQ FLAG
-PCX     RMB    2
-BGDELT  RMB    2
-SETEND  RMB    2                ;SCANNER ERASE TABLE END
-BMBCNT  RMB    1                ;BOMBS ACTIVE
-SBFLG   RMB    1                ;SMART BOMB FLAG
-TPTR    RMB    2                ;TARGET LIST INDEX
-SHTEMP  RMB    2                ;SHELL ROUTINE
-THX     RMB    2                ;THRUST TABLE INDEX
-XXX1    RMB    1                ;SCREEN OUTPUT PARAMS
-XXX2    RMB    1
-XXX3    RMB    1
-FISX    RMB    2                ;LAS FISSLE TABLE INDEX
-BAX     RMB    2                ;BOMB IMAGE PTR
-FBX     RMB    2                ;FIREBALL INDEX
-TFLG    RMB    1                ;TIE DIRECTION
-REPLA   RMB    2                ;REPLAY LEVEL
-THFLG   RMB    1                ;THRUST SOUND FLAG
-STRCNT  RMB    1                ;STARS ACTIVE COUNT
-REVFLG  RMB    1                ;REV SWITCH DEBOUNCE
+ROMPTR: RMB    2                ;ROM TABLE POINTER(COMPREHENSIVE ROM TEST)
+TIMER:  RMB    1                ;FIRQ TIMER
+OVCNT:  RMB    1
+ACTIVE: RMB    2                ;POINTER TO LIST OF CURRENTLY ACTIVE (SLEEPING) PROCS.
+FREE:   RMB    2                ;POINTER TO LIST OF UNALLOCATED PROCESS SLEEP SPACE.
+CRPROC: RMB    2                ;POINTER TO SLEEP AREA OF CURRENTLY EXECUTING PROCESS.
+OPTR:   RMB    2                ;OBJECT LIST POINTER
+OFREE:  RMB    2                ;FREE LIST POINTER
+SPFREE: RMB    2                ;SUPER PROCESS FREE LIST
+IPTR:   RMB    2                ;INACITVE OBJECT LIST PTR
+SPTR:   RMB    2                ;SHELL LIST POINTER
+ITEMP:  RMB    2                ;INTERUPT TEMP
+ITEMP2: RMB    2
+XTEMP:  RMB    2                ;SAVE AREA FOR QUICK TEMPORARY
+XTEMP2: RMB    2
+TEMP48: RMB    2                ;OUTPUT ROUTINE TEMP
+PIA01:  RMB    1
+PIA02:  RMB    1
+PIA21:  RMB    1                ;N-1 PIA2
+PIA22:  RMB    1                ;N-2 PIA2
+PIA31:  RMB    1                ;N-1 PIA3
+SLMCNT: RMB    1                ;SLAM,COIN DEBOUNCERS
+LCCNT:  RMB    1
+RCCNT:  RMB    1
+CCCNT:  RMB    1
+SWPROC: RMB    8                ;SWITCH SCAN TEMP
+SCRFLG: RMB    1                ;PLAYER SCORE FLAG
+CURPLR: RMB    1                ;CURRENT
+PLRCNT: RMB    1                ;NUMBER OF PLAYERS
+PLRX:   RMB    2                ;CURRENT PLAYER INDEX STORE
+IRQHK:  RMB    3                ;IRQ RAM VECTOR
+IFLG:   RMB    1                ;IRQ FLAG
+PCX:    RMB    2
+BGDELT: RMB    2
+SETEND: RMB    2                ;SCANNER ERASE TABLE END
+BMBCNT: RMB    1                ;BOMBS ACTIVE
+SBFLG:  RMB    1                ;SMART BOMB FLAG
+TPTR:   RMB    2                ;TARGET LIST INDEX
+SHTEMP: RMB    2                ;SHELL ROUTINE
+THX:    RMB    2                ;THRUST TABLE INDEX
+XXX1:   RMB    1                ;SCREEN OUTPUT PARAMS
+XXX2:   RMB    1
+XXX3:   RMB    1
+FISX:   RMB    2                ;LAS FISSLE TABLE INDEX
+BAX:    RMB    2                ;BOMB IMAGE PTR
+FBX:    RMB    2                ;FIREBALL INDEX
+TFLG:   RMB    1                ;TIE DIRECTION
+REPLA:  RMB    2                ;REPLAY LEVEL
+THFLG:  RMB    1                ;THRUST SOUND FLAG
+STRCNT: RMB    1                ;STARS ACTIVE COUNT
+REVFLG: RMB    1                ;REV SWITCH DEBOUNCE
 *SOUND RAM
-SNDX    RMB    2                ;TABLE INDEX
-SNDPRI  RMB    1                ;PRIORITY
-SNDTMR  RMB    1
-SNDREP  RMB    1
+SNDX:   RMB    2                ;TABLE INDEX
+SNDPRI: RMB    1                ;PRIORITY
+SNDTMR: RMB    1
+SNDREP: RMB    1
 *LASER DATA STRUCTURE
-LFLG    RMB    1
-LCOLRX  RMB    1
-PWRFLG  RMB    1                ;POWER ON FLAG
-WCURS   RMB    2                ;WILLI CURSER CHECK
+LFLG:   RMB    1
+LCOLRX: RMB    1
+PWRFLG: RMB    1                ;POWER ON FLAG
+WCURS:  RMB    2                ;WILLI CURSER CHECK
 *
 *STATUS FLAG
 *B7=GAME OVER
@@ -315,161 +315,161 @@ WCURS   RMB    2                ;WILLI CURSER CHECK
 *B2=APPEARS,EXPLOSIONS DISABLE
 *B1=TERRAIN INACTIVE
 *B0=PLAYER START DELAY-NO HYPER
-STATUS  RMB    1
+STATUS: RMB    1
 *
 *PLAYER DIRECTION+THRUST
-NPLAD   RMB    2                ;NEW PLAYER DIRECTION
-PLADIR  RMB    2
+NPLAD:  RMB    2                ;NEW PLAYER DIRECTION
+PLADIR: RMB    2
 *PLAYER COORDINATES
 *UPPER LEFT
-PLAXC   RMB    1
-PLAYC   RMB    1
+PLAXC:  RMB    1
+PLAYC:  RMB    1
 *NEW
-NPLAXC  RMB    1
-NPLAYC  RMB    1
+NPLAXC: RMB    1
+NPLAYC: RMB    1
 *16 BIT
-PLAX16  RMB    2
-PLAY16  RMB    2
+PLAX16: RMB    2
+PLAY16: RMB    2
 *PLAYER VELOCITY
-PLAXV   RMB    3
-PLAYV   RMB    2
+PLAXV:  RMB    3
+PLAYV:  RMB    2
 *ABSOLUTE X
-PLABX   RMB    2
+PLABX:  RMB    2
 *
 *COLLISION ROUTINE PARAMETERS
 *
-XCNT    RMB    1                ;SCAN COUNTS
-YCNT    RMB    1
-OX1     RMB    1                ;OFFSETS
-OY1     RMB    1
-PX1     RMB    1
-PY1     RMB    1
-OBHT    RMB    1                ;HT TEMPS
-PLHT    RMB    1
-ULX     RMB    1                ;UPPER LEFT COORD
-ULY     RMB    1                ;"
-LRX     RMB    1
-LRY     RMB    1
-CTEMP   RMB    2                ;INDEX TEMP
-CTEMP2  RMB    2
-PCFLG   RMB    1                ;PLAYER COLLISION
+XCNT:   RMB    1                ;SCAN COUNTS
+YCNT:   RMB    1
+OX1:    RMB    1                ;OFFSETS
+OY1:    RMB    1
+PX1:    RMB    1
+PY1:    RMB    1
+OBHT:   RMB    1                ;HT TEMPS
+PLHT:   RMB    1
+ULX:    RMB    1                ;UPPER LEFT COORD
+ULY:    RMB    1                ;"
+LRX:    RMB    1
+LRY:    RMB    1
+CTEMP:  RMB    2                ;INDEX TEMP
+CTEMP2: RMB    2
+PCFLG:  RMB    1                ;PLAYER COLLISION
 *RANDOM  VARIABLES
-SEED    RMB    1
-HSEED   RMB    1
-LSEED   RMB    1
+SEED:   RMB    1
+HSEED:  RMB    1
+LSEED:  RMB    1
 *
 *EXPLOSION DIRECT PAGE VARIABLES
 *
-LSEXPL  RMB    2                ;LAST EXPLOSION RAM
-XOFF    RMB    1
-YOFF    RMB    1
-FLAVOR  RMB    1
-SIZE    RMB    1
-DSIZE   RMB    1
-XSTART  RMB    2
-YSTART  RMB    2
-ODDEVN  RMB    2
-VSTART  RMB    2
-WIDTHC  RMB    1
-LENGTC  RMB    1
-DATPTR  RMB    2
-YSKIP   RMB    1
-BLKADD  RMB    2
-CENTMP  RMB    2
+LSEXPL: RMB    2                ;LAST EXPLOSION RAM
+XOFF:   RMB    1
+YOFF:   RMB    1
+FLAVOR: RMB    1
+SIZE:   RMB    1
+DSIZE:  RMB    1
+XSTART: RMB    2
+YSTART: RMB    2
+ODDEVN: RMB    2
+VSTART: RMB    2
+WIDTHC: RMB    1
+LENGTC: RMB    1
+DATPTR: RMB    2
+YSKIP:  RMB    1
+BLKADD: RMB    2
+CENTMP: RMB    2
 *ASTRONAUT COUNT
-ASTCNT  RMB    1
+ASTCNT: RMB    1
 *
 *ENEMIES LIST
 *WARNING DO NOT CHANGE ORDER OF COUNTS
-ELIST   ;EQU    *
+ELIST:  ;EQU    *
 *RESERVE COUNTS
-LNDRES  RMB    1                ;# OF LANDERS
-TIERES  RMB    1                ;"
-PRBRES  RMB    1
-SCZRES  RMB    1
-SWMRES  RMB    1
-ELIST1  ;EQU    *
-WAVTIM  RMB    1                ;TIME FOR NEXT WAVE
-WAVSIZ  RMB    1                ;SIZE OF WAVE
-LNDXV   RMB    1                ;LANDER HORIZ VEL
-LNDYV   RMB    2
-LDSTIM  RMB    1                ;LANDER SHOOT TIME
-TIEXV   RMB    1
-SZRY    RMB    1                ;SHITZO RANDOM Y JUMP
-SZYV    RMB    2                ;Y VEL
-SZXV    RMB    1
-SZSTIM  RMB    1                ;SHOT TIMER
-SWXV    RMB    1                ;SWARM X V
-SWSTIM  RMB    1                ;SWARM SHOT TIMER
-SWAC    RMB    1                ;SWARM ACCEL MASK
-UFOTIM  RMB    1                ;UFO TIMER
-UFSTIM  RMB    1                ;" SHOTS
-UFOSK   RMB    1                ;UFO SEEK PROBABILITY
-ELEND   ;EQU    *
+LNDRES: RMB    1                ;# OF LANDERS
+TIERES: RMB    1                ;"
+PRBRES: RMB    1
+SCZRES: RMB    1
+SWMRES: RMB    1
+ELIST1: ;EQU    *
+WAVTIM: RMB    1                ;TIME FOR NEXT WAVE
+WAVSIZ: RMB    1                ;SIZE OF WAVE
+LNDXV:  RMB    1                ;LANDER HORIZ VEL
+LNDYV:  RMB    2
+LDSTIM: RMB    1                ;LANDER SHOOT TIME
+TIEXV:  RMB    1
+SZRY:   RMB    1                ;SHITZO RANDOM Y JUMP
+SZYV:   RMB    2                ;Y VEL
+SZXV:   RMB    1
+SZSTIM: RMB    1                ;SHOT TIMER
+SWXV:   RMB    1                ;SWARM X V
+SWSTIM: RMB    1                ;SWARM SHOT TIMER
+SWAC:   RMB    1                ;SWARM ACCEL MASK
+UFOTIM: RMB    1                ;UFO TIMER
+UFSTIM: RMB    1                ;" SHOTS
+UFOSK:  RMB    1                ;UFO SEEK PROBABILITY
+ELEND:  ;EQU    *
 *ACTIVE COUNTS, NON RESTORE
-ECNTS   ; EQU    *
-LNDCNT  RMB    1
-TIECNT  RMB    1
-PRBCNT  RMB    1
-SCZCNT  RMB    1
-SWCNT   RMB    1
-WAVTMR  RMB    1
-UFOTMR  RMB    1
-UFOCNT  RMB    1
-ECEND   ;EQU    *
+ECNTS:  ; EQU    *
+LNDCNT: RMB    1
+TIECNT: RMB    1
+PRBCNT: RMB    1
+SCZCNT: RMB    1
+SWCNT:  RMB    1
+WAVTMR: RMB    1
+UFOTMR: RMB    1
+UFOCNT: RMB    1
+ECEND:  ;EQU    *
 *
 *TARGET LIST
 *
-TLIST   ;EQU    *
+TLIST:  ;EQU    *
         RMB    40
-TLEND   ;EQU    *
+TLEND:  ;EQU    *
 *
 *LASER FISSLE TABLE
 *
-FISTAB  RMB    32
-FISEND  ;EQU    *
+FISTAB: RMB    32
+FISEND: ;EQU    *
 *
 *THRUST TABLE
 *
-HSRFLG  ;EQU    *                ;HIGH SCORE RESET FLAG(ATTRACT MODE)
-THTAB   RMB    64 
-THTEND  ;EQU    *
+HSRFLG: ;EQU    *                ;HIGH SCORE RESET FLAG(ATTRACT MODE)
+THTAB:  RMB    64
+THTEND: ;EQU    *
 *FIREBALL TABLE
-FBTAB   RMB    32
-FBTEND  ;EQU    *
+FBTAB:  RMB    32
+FBTEND: ;EQU    *
 *
 *PLAYER DATA TABLE
 *
-PLDATA  ;EQU    *
-P1SCR  RMB    4                ;SCORE MSB 1ST
-P1RP   RMB    3                ;NEXT REPLAY LEVEL
-P1LAS  RMB    1                ;#OF LASERS
-P1WAV  RMB    1                ;WAVE # IN HEX
-P1SBC  RMB    1                ;SMART BOMBS
-P1TRG  RMB    1                ;ASTRONAUTS
-P1ENM  RMB    50               ;ENEMY STATE
-P1END  ;EQU    *
-P2SCR  RMB    4
-P2RP   RMB    3
-P2LAS  RMB    1
-P2WAV  RMB    1
-P2SBC  RMB    1
-P2TRG  RMB    1
-P2ENM  RMB    50
-PLDEND  ;EQU    *                ;END OF PLAYER DATA
+PLDATA: ;EQU    *
+P1SCR: RMB    4                ;SCORE MSB 1ST
+P1RP:  RMB    3                ;NEXT REPLAY LEVEL
+P1LAS: RMB    1                ;#OF LASERS
+P1WAV: RMB    1                ;WAVE # IN HEX
+P1SBC: RMB    1                ;SMART BOMBS
+P1TRG: RMB    1                ;ASTRONAUTS
+P1ENM: RMB    50               ;ENEMY STATE
+P1END: ;EQU    *
+P2SCR: RMB    4
+P2RP:  RMB    3
+P2LAS: RMB    1
+P2WAV: RMB    1
+P2SBC: RMB    1
+P2TRG: RMB    1
+P2ENM: RMB    50
+PLDEND: ;EQU    *                ;END OF PLAYER DATA
 
-PLDLEN  EQU    player_data.size     ; P1END-PLDATA
-PSCOR   EQU    player_data.PSCOR    ;P1SCR-PLDATA
-PRPLA   EQU    player_data.PRPLA    ; P1RP-PLDATA
-PLAS    EQU    player_data.PLAS     ; P1LAS-PLDATA
-PWAV    EQU    player_data.PWAV     ; P1WAV-PLDATA
-PSBC    EQU    player_data.PSBC     ; P1SBC-PLDATA
-PTARG   EQU    player_data.PTARG    ; P1TRG-PLDATA
-PENEMY  EQU    player_data.PENEMY   ; P1ENM-PLDATA
+PLDLEN  EQU    P1END-PLDATA     ; P1END-PLDATA
+PSCOR   EQU    player_data::PSCOR    ;P1SCR-PLDATA
+PRPLA   EQU    player_data::PRPLA    ; P1RP-PLDATA
+PLAS    EQU    player_data::PLAS     ; P1LAS-PLDATA
+PWAV    EQU    player_data::PWAV     ; P1WAV-PLDATA
+PSBC    EQU    player_data::PSBC     ; P1SBC-PLDATA
+PTARG   EQU    player_data::PTARG    ; P1TRG-PLDATA
+PENEMY  EQU    player_data::PENEMY   ; P1ENM-PLDATA
 *
 *MASTER OBJECT LIST
 *
-OLIST   ;EQU    *
+OLIST:  ;EQU    *
 OSIZE   EQU    $17
 *
 *INDEX OFFSETS
@@ -489,7 +489,7 @@ OTYP    EQU    $14              ;OBJECT TYPE
 ODATA   EQU    $15              ;MISC. DATA
 *RESERVE AREA
         RMB    (95)*OSIZE
-OLEND   ;EQU    *
+OLEND:  ;EQU    *
 *
 *USER DEFINED OBJECT TYPES
 *0=NORMAL,HYPERABLE
@@ -506,7 +506,7 @@ CTYPE   EQU    $02
 *
 *SLEEPING PROCESS TABLE
 *
-PTAB    ;EQU    *
+PTAB:   ;EQU    *
 *
 *OFFSET CONSTANTS
 *
@@ -526,38 +526,38 @@ PD6     EQU    13
 PD7     EQU    14
 PSIZE   EQU    15
         RMB    15*(75)
-TABEND  ;EQU    *
+TABEND: ;EQU    *
 *
 *SUPER PROCESSES
 *
 SPSIZE  EQU    PSIZE+8
-SPTAB   RMB    SPSIZE*5
-SPTEND  ;EQU    *
+SPTAB:  RMB    SPSIZE*5
+SPTEND: ;EQU    *
 *
 *STAR DATA STRUCTURE
 *
-SMAP    ;EQU    *
-SSX     RMB    1
-SSY     RMB    1                ;X,Y COORDS
-SSCOL   RMB    1
+SMAP:   ;EQU    *
+SSX:    RMB    1
+SSY:    RMB    1                ;X,Y COORDS
+SSCOL:  RMB    1
         RMB    1                ;WASTER
 SNUM    EQU    16
 SLGTH   EQU    4
         RMB    (SNUM-1)*SLGTH   ;RESERVE SPACE
-SMEND   ;EQU    *
+SMEND:  ;EQU    *
 *OFFSET CONSTANTS
-SX      EQU    smap.SX
-SY      EQU    smap.SY
-SCOL    EQU    smap.SCOL
+SX      EQU    smap::SX
+SY      EQU    smap::SY
+SCOL    EQU    smap::SCOL
 *
 *MONOCHROME TABLE
 *
-MONOTB  RMB    128
+MONOTB: RMB    128
 *
 *SCANNER ERASE TABLES
 *
-SETAB   RMB    200              ;OBJECTS
-STETAB  RMB    128              ;TERRAIN
+SETAB:  RMB    200              ;OBJECTS
+STETAB: RMB    128              ;TERRAIN
 *
 *OBJECT PICTURE STRUCTURE
 *
@@ -572,7 +572,7 @@ OBJL    EQU    OBJDEL+2
 *HI SCORE TABLE
 *STORED MSB-LSB XYZ
         ORG    $B260
-THSTAB  RMB    12*8             ;TODAYS
+THSTAB: RMB    12*8             ;TODAYS
 *
 *M A C R O S
 *

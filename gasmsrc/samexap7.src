@@ -19,7 +19,7 @@
 * APPEAR START
 *  X=OBJECT POINTER
 *
-APST    PSHS   U,Y,D
+APST:   PSHS   U,Y,D
         LDD    OPICT,X          ;GET OBJECT PICTURE
         PSHS   D                ;SAVE IT
         LDD    NULOBV           ;GET NULL OBJECT PICTURE
@@ -32,26 +32,26 @@ APST    PSHS   U,Y,D
 * GET RAM ALLOCATION
         LDY    LSEXPL           ;GET LAST EXPLOSION RAM ALLOCAT
         BEQ    APST3            ;ZERO?, INITIALIZE RAM ALLOCATI
-APST2   LEAY   RAMSIZ,Y         ;ADVANCE TO NEXT RAM ALLOCATION
+APST2:  LEAY   RAMSIZ,Y         ;ADVANCE TO NEXT RAM ALLOCATION
         CMPY   #RAMEND          ;CHECK FOR END
         BNE    APST4            ;NO?, CONTINUE SEARCH
-APST3   LDY    #RAMALS          ;RESET TO START
-APST4   CMPY   LSEXPL           ;CHECK FOR ALL APPEARS
+APST3:  LDY    #RAMALS          ;RESET TO START
+APST4:  CMPY   LSEXPL           ;CHECK FOR ALL APPEARS
         BNE    APST6            ;NO?, CONTINUE SEARCH
-APST5   PULS   D                ;GET OBJECT PICTURE
+APST5:  PULS   D                ;GET OBJECT PICTURE
         STD    OPICT,X          ;RESTORE IT
         BRA    APST8            ;ABORT APPREAR, QUIT
-APST6   LDA    RSIZE,Y          ;CHECK FOR APPEAR
+APST6:  LDA    RSIZE,Y          ;CHECK FOR APPEAR
         BMI    APST2            ;YES?, TRY NEXT ALLOCATION
 *
         BEQ    APST7            ;OLD EXPLOSION COMPLETED?
         JSR    EERASE           ;NO?, ERASE OLD IMAGE
-APST7   LDA    STATUS           ;CHECK IF IN GAME
+APST7:  LDA    STATUS           ;CHECK IF IN GAME
         BITA   #$80
         BNE    APST7A           ;NO?, SKIP SOUND
         LDD    APSNDV           ;PLAY APPEAR SOUND
         JSR    SNDLDV
-APST7A  LDA    OTYP,X           ;SET HYPER NOT FLAG
+APST7A: LDA    OTYP,X           ;SET HYPER NOT FLAG
         ORA    #2
         STA    OTYP,X
         LDD    #$AF00           ;INTIALIZE SIZE
@@ -61,12 +61,12 @@ APST7A  LDA    OTYP,X           ;SET HYPER NOT FLAG
         LEAU   RAMSIZ,Y         ;INITIALIZE ERASE TABLE START
         STU    ERASES,Y
         STX    OBJPTR,Y         ;SAVE OBJECT POINTER
-APST8   PULS   D,Y,U,PC
+APST8:  PULS   D,Y,U,PC
 *
 * EXPLOSION START
 *  X=OBJECT POINTER
 *
-EXST_samexap7    PSHS   U,Y,D
+EXST_samexap7:   PSHS   U,Y,D
 * GET RAM ALLOCATION
         LDD    OX16,X           ;GET 16 BIT X COORDINATE
         SUBD   BGL              ;FIND SCREEN POSITION
@@ -75,18 +75,18 @@ EXST_samexap7    PSHS   U,Y,D
         STD    XSTART           ;SAVE RELATIVE X COORDINATE
         LDY    LSEXPL           ;GET LAST EXPLOSION RAM ALLOCAT
         BEQ    EXST2            ;ZERO?, INITIALIZE RAM ALLOCATI
-EXST1   LEAY   RAMSIZ,Y         ;ADVANCE TO NEXT RAM ALLOCATION
+EXST1:  LEAY   RAMSIZ,Y         ;ADVANCE TO NEXT RAM ALLOCATION
         CMPY   #RAMEND          ;CHECK FOR END
         BNE    EXST3            ;NO?, CONTINUE SEARCH
-EXST2   LDY    #RAMALS          ;RESET TO START
-EXST3   CMPY   LSEXPL           ;CHECK FOR ALL APPEARS
+EXST2:  LDY    #RAMALS          ;RESET TO START
+EXST3:  CMPY   LSEXPL           ;CHECK FOR ALL APPEARS
         BEQ    EXST8            ;YES?, QUIT
-EXST4   LDA    RSIZE,Y          ;CHECK FOR APPEAR
+EXST4:  LDA    RSIZE,Y          ;CHECK FOR APPEAR
         BMI    EXST1            ;YES?, TRY NEXT ALLOCATION
 *
         BEQ    EXST5            ;OLD EXPLOSION COMPLETED?
         JSR    EERASE           ;NO?, ERASE OLD IMAGE
-EXST5   STY    LSEXPL           ;SAVE LAST EXPLOSION RAM ALLOCA
+EXST5:  STY    LSEXPL           ;SAVE LAST EXPLOSION RAM ALLOCA
         LDD    #$100            ;INITIALIZE SIZE
         STD    RSIZE,Y
         LDD    OPICT,X          ;SAVE OBJECT PICTURE
@@ -109,18 +109,18 @@ EXST5   STY    LSEXPL           ;SAVE LAST EXPLOSION RAM ALLOCA
         BHS    EXST6            ;NO?, MAKE NEW CENTER
         LDD    CENTMP           ;GET CENTER
         BRA    EXST7            ;USE IT
-EXST6   LDD    ,U               ;GET PICTURE WIDTH, HEIGHT
+EXST6:  LDD    ,U               ;GET PICTURE WIDTH, HEIGHT
         LSRA                    ;DIVIDE BY 2
         LSRB 
         ADDD   TOPLFT,Y         ;ADD TO TOP LEFT
-EXST7   STD    CENTER,Y         ;SAVE EXPLOSION CENTER
-EXST8   PULS   D,Y,U,PC
+EXST7:  STD    CENTER,Y         ;SAVE EXPLOSION CENTER
+EXST8:  PULS   D,Y,U,PC
 *
 *
 * EXPANDED EXPLOSION/APPEAR UPDATE ROUTINE
 *
-EXPU    LDY    #RAMALS          ;GET START OF RAM BLOCKS
-EXPU1   LDA    STATUS           ;CHECK SYSTEM STATUS
+EXPU:   LDY    #RAMALS          ;GET START OF RAM BLOCKS
+EXPU1:  LDA    STATUS           ;CHECK SYSTEM STATUS
         BITA   #4
         BEQ    EXPU2            ;IN PLAY?, CONTINUE EXPLOSION/A
         LDA    RSIZE,Y          ;CHECK IF EXPLOSION OR APPEAR
@@ -128,7 +128,7 @@ EXPU1   LDA    STATUS           ;CHECK SYSTEM STATUS
         LDD    #0               ;KILL EXPLOSION
         STD    RSIZE,Y
         JMP    EXPU9            ;NEXT OBJECT
-EXPU2   LDD    RSIZE,Y          ;CHECK SIZE
+EXPU2:  LDD    RSIZE,Y          ;CHECK SIZE
         LBEQ   EXPU9            ;DEAD?, SKIP TO NEXT
         BMI    EXPU4            ;APPEAR?, SKIP TO APPEAR UPDATE
 * EXPLOSION UPDATE
@@ -140,7 +140,7 @@ EXPU2   LDD    RSIZE,Y          ;CHECK SIZE
         LDD    #0               ;KILL EXPLOSION
         STD    RSIZE,Y
         BRA    EXPU9            ;NEXT OBJECT
-EXPU3   LDD    BGL              ;SCROLL TOP LEXT AND CENTER
+EXPU3:  LDD    BGL              ;SCROLL TOP LEXT AND CENTER
         ANDB   #$C0
         PSHS   D
         LDD    BGLX
@@ -159,16 +159,16 @@ EXPU3   LDD    BGL              ;SCROLL TOP LEXT AND CENTER
         STA    TOPLFT,Y
         BRA    EXPU8
 * APPEAR UPDATE
-EXPU4   SUBD   #$100            ;DECREASE SIZE
+EXPU4:  SUBD   #$100            ;DECREASE SIZE
         STD    RSIZE,Y
         BPL    EXPU6            ;FINISHED APPEARING?, KILL APPEAR
-EXPU5   LDX    OBJPTR,Y         ;GET OBJECT POINTER
+EXPU5:  LDX    OBJPTR,Y         ;GET OBJECT POINTER
         LDD    OX16,X           ;GET 16 BIT X COORDINATE
         SUBD   BGL              ;FIND SCREEN POSITION
         ADDA   #$C              ;CHECK IF NEAR SCREEN
         BITA   #$C0
         BEQ    EXPU7            ;ON SCREEN?, CONTINUE
-EXPU6   LDD    #0               ;ZERO SIZE
+EXPU6:  LDD    #0               ;ZERO SIZE
         STD    RSIZE,Y
         LDD    OBDESC,Y         ;GET OBJECT PICTURE, KILL APPEAR
         LDX    OBJPTR,Y         ;GET OBJECT POINTER
@@ -178,7 +178,7 @@ EXPU6   LDD    #0               ;ZERO SIZE
         STA    OTYP,X
         JSR    EERASE           ;ERASE OBJECT
         BRA    EXPU9            ;NEXT OBJECT
-EXPU7   SUBA   #$C
+EXPU7:  SUBA   #$C
         ASLB 
         ROLA 
         ASLB 
@@ -195,9 +195,9 @@ EXPU7   SUBA   #$C
         LSRB 
         ADDD   TOPLFT,Y         ;ADD TO TOP LEFT
         STD    CENTER,Y         ;SET CENTER OF APPEAR
-EXPU8   JSR    EERASE           ;ERASE EXPANDED OBJECT
+EXPU8:  JSR    EERASE           ;ERASE EXPANDED OBJECT
         JSR    EWRITE           ;WRITE EXPANDED OBJECT
-EXPU9   LEAY   RAMSIZ,Y         ;NEXT RAM ALLOCATION
+EXPU9:  LEAY   RAMSIZ,Y         ;NEXT RAM ALLOCATION
         CMPY   #RAMEND          ;CHECK FOR END
         LBNE   EXPU1            ;NO?, CONTINUE
         RTS  
@@ -205,22 +205,22 @@ EXPU9   LEAY   RAMSIZ,Y         ;NEXT RAM ALLOCATION
 *
 * EXPANDED ERASE ROUTINE
 *
-EERASE  PSHS   X,D
+EERASE: PSHS   X,D
         LDD    #0               ;ZERO ACCUMULATOR A
         LEAX   RAMSIZ,Y         ;GET ERASE TABLE END
         STX    DATPTR           ;SAVE ERASE TABLE END
         LDX    ERASES,Y         ;GET ERASE TABLE START
         CMPX   DATPTR           ;CHECK FOR NO BLOCKS
         BEQ    EERAS2           ;YES?, QUIT
-EERAS1  STD    [,X++]           ;ERASE BLOCK
+EERAS1: STD    [,X++]           ;ERASE BLOCK
         CMPX   DATPTR           ;CHECK IF FINISHED
         BNE    EERAS1           ;NO, ERASE NEXT BLOCK
         STX    ERASES,Y         ;SET ERASE TABLE START TO SAME
-EERAS2  PULS   D,X,PC
+EERAS2: PULS   D,X,PC
 *
 * EXPANDED WRITE ROUTINE
 *
-EWRITE  PSHS   U,Y,X,D
+EWRITE: PSHS   U,Y,X,D
         STY    BLKADD           ;SAVE BLOCK ADDRESS
         LDA    RSIZE,Y          ;GET SIZE
         ANDA   #$7F             ;REMOVE APPEAR/EXPLOSION FLAG
@@ -237,8 +237,8 @@ EWRITE  PSHS   U,Y,X,D
         BNE    EXPN2
         LDX    #NEXCOL          ;EVEN
         BRA    EXPN3
-EXPN2   LDX    #ODD             ;ODD
-EXPN3   STX    ODDEVN
+EXPN2:  LDX    #ODD             ;ODD
+EXPN3:  STX    ODDEVN
         LDD    CENTER,Y         ;GET EXPANSION CENTER
         SUBD   TOPLFT,Y         ;SUBTRACT TOP LEFT ADDRESS
         STA    XOFF             ;SAVE X OFFSET
@@ -253,7 +253,7 @@ EXPN3   STX    ODDEVN
         CLRA 
         SUBD   XSTART           ;SUBTRACT X OFFSET * SIZE
         STD    XSTART           ;SAVE X STARTING POSITION
-EXPN4   TSTA                    ;CHECK IF ON SCREEN
+EXPN4:  TSTA                    ;CHECK IF ON SCREEN
         BEQ    EXPN5            ;YES?, CONTINUE
         LDD    DATPTR           ;GET DATA POINTER
         ADDB   LENGTC           ;SKIP FIRST COLUMN
@@ -266,7 +266,7 @@ EXPN4   TSTA                    ;CHECK IF ON SCREEN
         ADCA   #0
         STD    XSTART           ;SAVE X STARTING POSITION
         BRA    EXPN4
-EXPN5   CMPB   #$98             ;CHECK IF OFF SCREEN
+EXPN5:  CMPB   #$98             ;CHECK IF OFF SCREEN
         LBHI   DONE             ;YES?, QUIT
         LDA    SIZE             ;GET SIZE
         ASLA                    ;MULTIPLY BY 2
@@ -280,18 +280,18 @@ EXPN5   CMPB   #$98             ;CHECK IF OFF SCREEN
         SUBB   FLAVOR           ;SUBTRACT FLAVOR
         ADCA   #0
         CLR    YSKIP            ;ZERO Y SKIP COUNTER
-EXPN6   TSTA                    ;CHECK IF ON SCREEN
+EXPN6:  TSTA                    ;CHECK IF ON SCREEN
         BNE    EXPN7            ;NOT YET?, FIND FIRST Y BLOCK
         CMPB   #$2A             ;CHECK IF IN SCANNER
         BHS    EXPN8            ;NO?, CONTINUE
-EXPN7   INC    YSKIP            ;ADVANCE Y SKIP COUNTER
+EXPN7:  INC    YSKIP            ;ADVANCE Y SKIP COUNTER
         DEC    LENGTC           ;DECREMENT LENGTH COUNTER TWICE
         DEC    LENGTC
         LBLE   DONE             ;NOT ON SCREEN?, QUIT
         ADDB   DSIZE            ;ADVANCE Y TO NEXT STARTING POS
         ADCA   #0
         BRA    EXPN6
-EXPN8   STD    YSTART           ;SAVE Y STARTING POSITION
+EXPN8:  STD    YSTART           ;SAVE Y STARTING POSITION
         LDA    LENGTC           ;GET LENGTH COUNTER
         ANDA   #$FE             ;TRUNCATE ODD/EVEN
         LDX    #STARTS          ;GET STARTING POINT TABLE ADDRE
@@ -301,72 +301,72 @@ EXPN8   STD    YSTART           ;SAVE Y STARTING POSITION
         ASL    YSKIP            ;DOUBLE Y SKIP COUNTER
         LDA    XSTART+1         ;GET X SCREEN POSITION
 * MAIN LOOP
-EXPN9   LDB    YSKIP            ;GET Y SKIP
+EXPN9:  LDB    YSKIP            ;GET Y SKIP
         ABX                     ;ADD TO DATA POINTER
         LDB    YSTART+1         ;GET Y SCREEN POSITION
         JMP    [VSTART]         ;JUMP TO WRITING
-STRTEF  STD    ,--U             ;SAVE ON ERASE TABLE
+STRTEF: STD    ,--U             ;SAVE ON ERASE TABLE
         LDY    ,X++             ;GET DATA BLOCK
         STY    [,U]             ;WRITE TO SCREEN
         ADDB   DSIZE            ;MOVE POINTER DOWN
         BCS    EXPN10           ;OFF SCREEN?, QUIT THIS COLUMN
-STRTCD  STD    ,--U             ;SAVE ON ERASE TABLE
+STRTCD: STD    ,--U             ;SAVE ON ERASE TABLE
         LDY    ,X++             ;GET DATA BLOCK
         STY    [,U]             ;WRITE TO SCREEN
         ADDB   DSIZE            ;MOVE POINTER DOWN
         BCS    EXPN11           ;OFF SCREEN?, QUIT THIS COLUMN
-STRTAB  STD    ,--U             ;SAVE ON ERASE TABLE
+STRTAB: STD    ,--U             ;SAVE ON ERASE TABLE
         LDY    ,X++             ;GET DATA BLOCK
         STY    [,U]             ;WRITE TO SCREEN
         ADDB   DSIZE            ;MOVE POINTER DOWN
         BCS    EXPN12           ;OFF SCREEN?, QUIT THIS COLUMN
-STRT89  STD    ,--U             ;SAVE ON ERASE TABLE
+STRT89: STD    ,--U             ;SAVE ON ERASE TABLE
         LDY    ,X++             ;GET DATA BLOCK
         STY    [,U]             ;WRITE TO SCREEN
         ADDB   DSIZE            ;MOVE POINTER DOWN
         BCS    EXPN13           ;OFF SCREEN?, QUIT THIS COLUMN
-STRT67  STD    ,--U             ;SAVE ON ERASE TABLE
+STRT67: STD    ,--U             ;SAVE ON ERASE TABLE
         LDY    ,X++             ;GET DATA BLOCK
         STY    [,U]             ;WRITE TO SCREEN
         ADDB   DSIZE            ;MOVE POINTER DOWN
         BCS    EXPN14           ;OFF SCREEN?, QUIT THIS COLUMN
-STRT45  STD    ,--U             ;SAVE ON ERASE TABLE
+STRT45: STD    ,--U             ;SAVE ON ERASE TABLE
         LDY    ,X++             ;GET DATA BLOCK
         STY    [,U]             ;WRITE TO SCREEN
         ADDB   DSIZE            ;MOVE POINTER DOWN
         BCS    EXPN15           ;OFF SCREEN?, QUIT THIS COLUMN
-STRT23  STD    ,--U             ;SAVE ON ERASE TABLE
+STRT23: STD    ,--U             ;SAVE ON ERASE TABLE
         LDY    ,X++             ;GET DATA BLOCK
         STY    [,U]             ;WRITE TO SCREEN
         ADDB   DSIZE            ;MOVE POINTER DOWN
         BCS    EXPN16           ;OFF SCREEN?, QUIT THIS COLUMN
-STRT01  JMP    [ODDEVN]         ;ODD?, WRITE MORE, EVEN?, NEXT
-ODD     BCS    EXPN17           ;OFF SCREEN?, INCREMENT DATA PO
+STRT01: JMP    [ODDEVN]         ;ODD?, WRITE MORE, EVEN?, NEXT
+ODD:    BCS    EXPN17           ;OFF SCREEN?, INCREMENT DATA PO
         STD    ,--U             ;SAVE ON ERASE TABLE
         LDB    ,X+              ;GET DATA BYTE
         STB    [,U]             ;WRITE TO SCREEN
         BRA    NEXCOL
-EXPN10  LEAX   12,X             ;SKIP DATA POINTER PAST BELOW S
+EXPN10: LEAX   12,X             ;SKIP DATA POINTER PAST BELOW S
         JMP    [ODDEVN]         ;ODD?, INCREMENT DATA POINTER,
-EXPN11  LEAX   10,X             ;SKIP DATA POINTER PAST BELOW S
+EXPN11: LEAX   10,X             ;SKIP DATA POINTER PAST BELOW S
         JMP    [ODDEVN]         ;ODD?, INCREMENT DATA POINTER,
-EXPN12  LEAX   8,X              ;SKIP DATA POINTER PAST BELOW S
+EXPN12: LEAX   8,X              ;SKIP DATA POINTER PAST BELOW S
         JMP    [ODDEVN]         ;ODD?, INCREMENT DATA POINTER,
-EXPN13  LEAX   6,X              ;SKIP DATA POINTER PAST BELOW S
+EXPN13: LEAX   6,X              ;SKIP DATA POINTER PAST BELOW S
         JMP    [ODDEVN]         ;ODD?, INCREMENT DATA POINTER,
-EXPN14  LEAX   4,X              ;SKIP DATA POINTER PAST BELOW S
+EXPN14: LEAX   4,X              ;SKIP DATA POINTER PAST BELOW S
         JMP    [ODDEVN]         ;ODD?, INCREMENT DATA POINTER,
-EXPN15  LEAX   2,X              ;SKIP DATA POINTER PAST BELOW S
+EXPN15: LEAX   2,X              ;SKIP DATA POINTER PAST BELOW S
         JMP    [ODDEVN]         ;ODD?, INCREMENT DATA POINTER,
-EXPN16  JMP    [ODDEVN]         ;ODD?, INCREMENT DATA POINTER,
-EXPN17  LEAX   1,X              ;SKIP DATA POINTER PAST BOTTOM
-NEXCOL  DEC    WIDTHC           ;DECREMENT WIDTH COUNTER
+EXPN16: JMP    [ODDEVN]         ;ODD?, INCREMENT DATA POINTER,
+EXPN17: LEAX   1,X              ;SKIP DATA POINTER PAST BOTTOM
+NEXCOL: DEC    WIDTHC           ;DECREMENT WIDTH COUNTER
         BEQ    DONE             ;END OF OBJECT?, QUIT
         ADDA   SIZE             ;NEXT COLUMN
         BCS    DONE             ;WAY OFF SCREEN?, QUIT
         CMPA   #$98             ;CHECK IF OFF SCREEN
         LBLS   EXPN9            ;NO?, NEXT COLUMN
-DONE    LDX    BLKADD           ;GET BLOCK ADDRESS
+DONE:   LDX    BLKADD           ;GET BLOCK ADDRESS
         STU    ERASES,X         ;SAVE ERASE TABLE START
         LDD    CENTER,X         ;GET CENTER BLOCK ADDRESS
         CMPA   #$98             ;CHECK IF OFF SCREEN
@@ -374,8 +374,8 @@ DONE    LDX    BLKADD           ;GET BLOCK ADDRESS
         SUBB   FLAVOR           ;SUBTRACT FLAVOR
         LDX    #0               ;ERASE CENTER BLOCK
         STX    D,X
-DONE1   PULS   D,X,Y,U,PC       ;RESTORE REGISTERS, QUIT
+DONE1:  PULS   D,X,Y,U,PC       ;RESTORE REGISTERS, QUIT
 * STARTING POINT TABLE
-STARTS  FDB    STRT01,STRT23,STRT45,STRT67
+STARTS: FDB    STRT01,STRT23,STRT45,STRT67
         FDB    STRT89,STRTAB,STRTCD,STRTEF
         ; END  

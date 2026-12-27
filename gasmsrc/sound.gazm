@@ -1,0 +1,2 @@
+    include "vsndrm1.src"
+    writebin "$(OUT_DIR)/defend.snd", ROM, $800

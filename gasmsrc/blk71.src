@@ -29,34 +29,34 @@ PNBITS  EQU    $80              ;NUMBER OF PIECES
 *
         SETDP  $A0
         ORG    $A000
-TEMP1A_blk  RMB    1
-TEMP1B_blk  RMB    1
-TEMP1C_blk  RMB    1
-TEMP2A_blk  RMB    2
-TTBLP0  RMB    2                ;TERRAIN TABLE POINTER-FLAVOR 0
-TTBLP1  RMB    2                ;TERRAIN TABLE POINTER-FLAVOR 1
-LTPTR   RMB    2                ;LEFT TERRAIN DATA POINTER
-RTPTR   RMB    2                ;RIGHT TERRAIN DATA POINTER
-LTBYTE  RMB    1                ;LEFT TERRAIN DATA BYTE
-RTBYTE  RMB    1                ;RIGHT TERRAIN DATA BYTE
-LTCNT   RMB    1                ;LEFT TERRAIN BIT COUNTER
-RTCNT   RMB    1                ;RIGHT TERRAIN BIT COUNTER
-LOFF    RMB    1                ;LEFT VERTICAL OFFSET
-ROFF    RMB    1                ;RIGHT VERTICAL OFFSET
-SSTACK  RMB    2                ;HARDWARE STACK
-BGLX_blk   RMB    2                ;OLD SCREEN LEFT ADDRESS
-TEMP2B_blk  RMB    2
+TEMP1A_blk: RMB    1
+TEMP1B_blk: RMB    1
+TEMP1C_blk: RMB    1
+TEMP2A_blk: RMB    2
+TTBLP0: RMB    2                ;TERRAIN TABLE POINTER-FLAVOR 0
+TTBLP1: RMB    2                ;TERRAIN TABLE POINTER-FLAVOR 1
+LTPTR:  RMB    2                ;LEFT TERRAIN DATA POINTER
+RTPTR:  RMB    2                ;RIGHT TERRAIN DATA POINTER
+LTBYTE: RMB    1                ;LEFT TERRAIN DATA BYTE
+RTBYTE: RMB    1                ;RIGHT TERRAIN DATA BYTE
+LTCNT:  RMB    1                ;LEFT TERRAIN BIT COUNTER
+RTCNT:  RMB    1                ;RIGHT TERRAIN BIT COUNTER
+LOFF:   RMB    1                ;LEFT VERTICAL OFFSET
+ROFF:   RMB    1                ;RIGHT VERTICAL OFFSET
+SSTACK: RMB    2                ;HARDWARE STACK
+BGLX_blk:  RMB    2                ;OLD SCREEN LEFT ADDRESS
+TEMP2B_blk: RMB    2
 *
 * PLAYER EXPLOSION VARIABLES
 *
         ORG    $A000
-PCENT   RMB    1                ;PLAYER CENTER
-PCOLC   RMB    1                ;COLOR COUNTER
-PCOLP   RMB    2                ;COLOR POINTER
-PSED    RMB    1                ;RANDOM SEED MS BYTE
-LPSED   RMB    1                ;RANDOM SEED LS BYTE
-PSED2   RMB    1                ;RANDOM SEED 2 MS BYTE
-LPSED2  RMB    1                ;RANDOM SEED 2 LS BYTE
+PCENT:  RMB    1                ;PLAYER CENTER
+PCOLC:  RMB    1                ;COLOR COUNTER
+PCOLP:  RMB    2                ;COLOR POINTER
+PSED:   RMB    1                ;RANDOM SEED MS BYTE
+LPSED:  RMB    1                ;RANDOM SEED LS BYTE
+PSED2:  RMB    1                ;RANDOM SEED 2 MS BYTE
+LPSED2: RMB    1                ;RANDOM SEED 2 LS BYTE
 *
 * SYSTEM VARIABLES
 *
@@ -67,15 +67,15 @@ LPSED2  RMB    1                ;RANDOM SEED 2 LS BYTE
 * TERRAIN TABLES
 *
         ORG    $B300
-ALTTBL  RMB    TLEN*4           ;ALTITUDE TABLE
-TERTF0  RMB    $390             ;TERRAIN TABLE FLAVOR 0
-TERTF1  RMB    $390             ;TERRAIN TABLE FLAVOR 1
-STBL    RMB    $130             ;SCREEN ADDRESS TABLE
+ALTTBL: RMB    TLEN*4           ;ALTITUDE TABLE
+TERTF0: RMB    $390             ;TERRAIN TABLE FLAVOR 0
+TERTF1: RMB    $390             ;TERRAIN TABLE FLAVOR 1
+STBL:   RMB    $130             ;SCREEN ADDRESS TABLE
 *
 * PLAYER EXPLOSION TABLE
 *
         ORG    $B300
-TABLE   RMB    10*PNBITS
+TABLE:  RMB    10*PNBITS
 *
 * VECTORS
 *
@@ -93,7 +93,7 @@ TABLE   RMB    10*PNBITS
 *
 * TERRAIN GENERATION
 *
-BGINIT_routine  LDD    BGL              ;GET LEFT TERRAIN POINTER
+BGINIT_routine: LDD    BGL              ;GET LEFT TERRAIN POINTER
         ANDB   #$E0             ;FIND NEAREST PIXEL
         STD    TEMP2B_blk
         ADDD   #$2610           ;START ON RIGHT EDGE OF SCREEN
@@ -105,17 +105,17 @@ BGINIT_routine  LDD    BGL              ;GET LEFT TERRAIN POINTER
         STA    LOFF
         JSR    RFONL1           ;SETUP LEFT BYTE
         LDX    #$10             ;ROTATE PLANET TO FIND OFFSET
-TGEN1   CMPX   BGLX_blk
+TGEN1:  CMPX   BGLX_blk
         BEQ    TGEN4
         LDA    LTBYTE
         BPL    TGEN2
         DEC    LOFF
         BRA    TGEN3
-TGEN2   INC    LOFF
-TGEN3   JSR    RFONL1
+TGEN2:  INC    LOFF
+TGEN3:  JSR    RFONL1
         LEAX   $20,X
         BRA    TGEN1
-TGEN4   LDD    LTPTR            ;SAVE TERRAIN POINTER
+TGEN4:  LDD    LTPTR            ;SAVE TERRAIN POINTER
         STD    TEMP2A_blk
         LDA    LTCNT            ;SAVE COUNTER
         STA    TEMP1A_blk
@@ -127,14 +127,14 @@ TGEN4   LDD    LTPTR            ;SAVE TERRAIN POINTER
         STX    TTBLP0
         LDX    #TERTF1
         STX    TTBLP1
-TGEN5   LDD    BGLX_blk             ;INITIAL TERRAIN GENERATING LOOP
+TGEN5:  LDD    BGLX_blk             ;INITIAL TERRAIN GENERATING LOOP
         SUBD   #$20
         STD    BGLX_blk
         CMPD   TEMP2B_blk
         BMI    TGEN6
         JSR    ADDL01
         BRA    TGEN5
-TGEN6   LDD    TEMP2A_blk           ;SET RIGHT TERRAIN POINTER
+TGEN6:  LDD    TEMP2A_blk           ;SET RIGHT TERRAIN POINTER
         STD    RTPTR
         LDA    TEMP1A_blk           ;SET RIGHT TERRAIN COUNTER
         STA    RTCNT
@@ -144,7 +144,7 @@ TGEN6   LDD    TEMP2A_blk           ;SET RIGHT TERRAIN POINTER
         STA    ROFF
         LDY    #STBL            ;ZERO SCREEN ADDRESS TABLE
         LDX    #0
-TGEN10  STX    ,Y++
+TGEN10: STX    ,Y++
         CMPY   #STBL+$130
         BNE    TGEN10
         RTS  
@@ -153,7 +153,7 @@ TGEN10  STX    ,Y++
 *
 * TERRAIN OUTPUT ROUTINE
 *
-BGOUT_routine   LDD    BGL              ;UPDATE TABLES
+BGOUT_routine:  LDD    BGL              ;UPDATE TABLES
         ANDB   #$E0
         SUBD   BGLX_blk
         ASLB 
@@ -165,20 +165,20 @@ BGOUT_routine   LDD    BGL              ;UPDATE TABLES
         STA    TEMP1A_blk
         BEQ    TTER08
         BMI    TTER09
-TTER10  LDD    BGLX_blk
+TTER10: LDD    BGLX_blk
         ADDD   #$20
         STD    BGLX_blk
         JSR    ADDR01
         DEC    TEMP1A_blk
         BNE    TTER10
         BRA    TTER08
-TTER09  LDD    BGLX_blk
+TTER09: LDD    BGLX_blk
         SUBD   #$20
         STD    BGLX_blk
         JSR    ADDL01
         INC    TEMP1A_blk
         BNE    TTER09
-TTER08  LDD    BGL
+TTER08: LDD    BGL
         ANDB   #$E0
         STD    BGLX_blk
         LDX    #0
@@ -188,9 +188,9 @@ TTER08  LDD    BGL
         BITB   #$20             ;CHECK FLAVOR
         BNE    TTER02
         LDS    TTBLP1           ;CHANGE TO FLAVOR 1
-TTER02  LDA    #$98
+TTER02: LDA    #$98
 
-TTER03  STX [,Y]  ;FAST OUTPUT
+TTER03: STX [,Y]  ;FAST OUTPUT
         PULS   B,U
         STD    ,Y
         STU    [,Y++]
@@ -231,17 +231,17 @@ TTER03  STX [,Y]  ;FAST OUTPUT
         STU    [,Y++]
         DECA 
         BNE    TTER03
-TTER04  LDS    SSTACK           ;RECOVER HARDWARE STACK
+TTER04: LDS    SSTACK           ;RECOVER HARDWARE STACK
         RTS  
 *
 * ADD LEFT PIXEL ROUTINE
 *
-ADDL01  JSR    LFONR1           ;LEFT FUNCTION ON RIGHT SIDE
+ADDL01: JSR    LFONR1           ;LEFT FUNCTION ON RIGHT SIDE
         BMI    ADDL07
         DEC    ROFF             ;UP
         BRA    ADDL08
-ADDL07  INC    ROFF             ;DOWN
-ADDL08  LDA    #$20             ;CHECK FLAVOR
+ADDL07: INC    ROFF             ;DOWN
+ADDL08: LDA    #$20             ;CHECK FLAVOR
         BITA   BGLX_blk+1
         BNE    ADDL02
         LDX    TTBLP1           ;FLAVOR 1
@@ -258,9 +258,9 @@ ADDL08  LDA    #$20             ;CHECK FLAVOR
         CMPX   #TERTF1+$1C8
         BNE    ADDL09
         LDX    #TERTF1
-ADDL09  STX    TTBLP1
+ADDL09: STX    TTBLP1
         RTS  
-ADDL04  LDA    LOFF             ;DOWN
+ADDL04: LDA    LOFF             ;DOWN
         STA    ,X
         STA    $1C8,X
         INCA 
@@ -272,9 +272,9 @@ ADDL04  LDA    LOFF             ;DOWN
         CMPX   #TERTF1+$1C8
         BNE    ADDL03
         LDX    #TERTF1
-ADDL03  STX    TTBLP1
+ADDL03: STX    TTBLP1
         RTS  
-ADDL02  LDX    TTBLP0           ;FLAVOR 0
+ADDL02: LDX    TTBLP0           ;FLAVOR 0
         JSR    LFONL1           ;LEFT FUNCTION ON LEFT SIDE
         BMI    ADDL06
         DEC    LOFF             ;UP
@@ -288,9 +288,9 @@ ADDL02  LDX    TTBLP0           ;FLAVOR 0
         CMPX   #TERTF0+$1C8
         BNE    ADDL10
         LDX    #TERTF0
-ADDL10  STX    TTBLP0
+ADDL10: STX    TTBLP0
         RTS  
-ADDL06  LDA    LOFF             ;DOWN
+ADDL06: LDA    LOFF             ;DOWN
         STA    ,X
         STA    $1C8,X
         INCA 
@@ -302,17 +302,17 @@ ADDL06  LDA    LOFF             ;DOWN
         CMPX   #TERTF0+$1C8
         BNE    ADDL05
         LDX    #TERTF0
-ADDL05  STX    TTBLP0
+ADDL05: STX    TTBLP0
         RTS  
 *
 * ADD RIGHT PIXEL ROUTINE
 *
-ADDR01  LDA    LTBYTE           ;CHECK LEFT SIDE
+ADDR01: LDA    LTBYTE           ;CHECK LEFT SIDE
         BPL    ADDR07
         DEC    LOFF             ;UP
         BRA    ADDR08
-ADDR07  INC    LOFF             ;DOWN
-ADDR08  JSR    RFONL1           ;RIGHT FUNCTION ON LEFT SIDE
+ADDR07: INC    LOFF             ;DOWN
+ADDR08: JSR    RFONL1           ;RIGHT FUNCTION ON LEFT SIDE
         LDA    #$20             ;CHECK FLAVOR
         BITA   BGLX_blk+1
         BEQ    ADDR02
@@ -321,7 +321,7 @@ ADDR08  JSR    RFONL1           ;RIGHT FUNCTION ON LEFT SIDE
         CMPX   #TERTF1-3
         BNE    ADDR03
         LDX    #TERTF1+$1C5
-ADDR03  STX    TTBLP1
+ADDR03: STX    TTBLP1
         LDA    RTBYTE           ;CHECK ON RIGHT SIDE
         BPL    ADDR04
         DEC    ROFF             ;UP
@@ -333,7 +333,7 @@ ADDR03  STX    TTBLP1
         STD    $1C9,X
         JSR    RFONR1           ;RIGHT FUNCTION ON RIGHT SIDE
         RTS  
-ADDR04  LDA    ROFF             ;DOWN
+ADDR04: LDA    ROFF             ;DOWN
         STA    ,X
         STA    $1C8,X
         INCA 
@@ -343,12 +343,12 @@ ADDR04  LDA    ROFF             ;DOWN
         STD    $1C9,X
         JSR    RFONR1           ;RIGHT FUNCTION ON RIGHT SIDE
         RTS  
-ADDR02  LDX    TTBLP0           ;FLAVOR 0
+ADDR02: LDX    TTBLP0           ;FLAVOR 0
         LEAX   -3,X             ;MOVE TABLE POINTER
         CMPX   #TERTF0-3
         BNE    ADDR05
         LDX    #TERTF0+$1C5
-ADDR05  STX    TTBLP0
+ADDR05: STX    TTBLP0
         LDA    RTBYTE           ;CHECK RIGHT SIDE
         BPL    ADDR06
         DEC    ROFF             ;UP
@@ -360,7 +360,7 @@ ADDR05  STX    TTBLP0
         STD    $1C9,X
         JSR    RFONR1           ;RIGHT FUNCTION ON RIGHT SIDE
         RTS  
-ADDR06  LDA    ROFF             ;DOWN
+ADDR06: LDA    ROFF             ;DOWN
         STA    ,X
         STA    $1C8,X
         INCA 
@@ -374,7 +374,7 @@ ADDR06  LDA    ROFF             ;DOWN
 *
 * TERRAIN ALTITUDE TABLE GENERATOR
 *
-BGALT   LDX    #TDATA           ;SET DATA POINTER
+BGALT:  LDX    #TDATA           ;SET DATA POINTER
         STX    RTPTR
         LDA    ,X               ;SET TERRAIN BYTE
         STA    RTBYTE
@@ -383,20 +383,20 @@ BGALT   LDX    #TDATA           ;SET DATA POINTER
         LDA    #$E0             ;SET BASE OFFSET
         STA    ROFF
         LDX    #ALTTBL          ;SET ALTITUDE TABLE POINTER
-ALTT1   LDA    ROFF
+ALTT1:  LDA    ROFF
         STA    ,X+              ;STORE IN TABLE
         LDA    RTBYTE           ;CHECK BYTE
         BPL    ALTT2
         DEC    ROFF             ;UP
         BRA    ALTT3
-ALTT2   INC    ROFF             ;DOWN
-ALTT3   JSR    RFONR1           ;NEXT BIT
+ALTT2:  INC    ROFF             ;DOWN
+ALTT3:  JSR    RFONR1           ;NEXT BIT
         LDA    RTBYTE           ;CHECK BYTE
         BPL    ALTT4
         DEC    ROFF             ;UP
         BRA    ALTT5
-ALTT4   INC    ROFF             ;DOWN
-ALTT5   JSR    RFONR1           ;NEXT BIT
+ALTT4:  INC    ROFF             ;DOWN
+ALTT5:  JSR    RFONR1           ;NEXT BIT
         CMPX   #ALTTBL+4*TLEN   ;CHECK FOR DONE
         BNE    ALTT1
         RTS  
@@ -404,16 +404,16 @@ ALTT5   JSR    RFONR1           ;NEXT BIT
 *
 * TERRAIN ERASE
 *
-BGERAS_routine  LDX    #0               ;ZERO
+BGERAS_routine: LDX    #0               ;ZERO
         LDY    #STBL            ;ERASE TABLE START
-ERAS1   STX    [,Y++]            ;ERASE AT TABLE
+ERAS1:  STX    [,Y++]            ;ERASE AT TABLE
         CMPY   #STBL+$130       ;DONE?
         BNE    ERAS1
         RTS  
 *
 * RIGHT TERRAIN FUNCTION ON LEFT SIDE
 *
-RFONL1  LDA    LTCNT
+RFONL1: LDA    LTCNT
         BEQ    RFONL2
         DEC    LTCNT
         LDA    LTBYTE
@@ -421,12 +421,12 @@ RFONL1  LDA    LTCNT
         ADCA   #0
         STA    LTBYTE
         RTS  
-RFONL2  LDU    LTPTR
+RFONL2: LDU    LTPTR
         LEAU   1,U
         CMPU   #TDATA+TLEN
         BNE    RFONL3
         LDU    #TDATA
-RFONL3  STU    LTPTR
+RFONL3: STU    LTPTR
         LDA    #7
         STA    LTCNT
         LDA    ,U
@@ -435,7 +435,7 @@ RFONL3  STU    LTPTR
 *
 * RIGHT TERRAIN FUNCTION ON RIGHT SIDE
 *
-RFONR1  LDA    RTCNT
+RFONR1: LDA    RTCNT
         BEQ    RFONR2
         DEC    RTCNT
         LDA    RTBYTE
@@ -443,12 +443,12 @@ RFONR1  LDA    RTCNT
         ADCA   #0
         STA    RTBYTE
         RTS  
-RFONR2  LDU    RTPTR
+RFONR2: LDU    RTPTR
         LEAU   1,U
         CMPU   #TDATA+TLEN
         BNE    RFONR3
         LDU    #TDATA
-RFONR3  STU    RTPTR
+RFONR3: STU    RTPTR
         LDA    #7
         STA    RTCNT
         LDA    ,U
@@ -457,7 +457,7 @@ RFONR3  STU    RTPTR
 *
 * LEFT TERRAIN FUNCTION ON LEFT SIDE
 *
-LFONL1  LDA    LTCNT
+LFONL1: LDA    LTCNT
         CMPA   #7
         BEQ    LFONL3
         INC    LTCNT
@@ -465,25 +465,25 @@ LFONL1  LDA    LTCNT
         LSRA 
         BCC    LFONL2
         ADDA   #$80
-LFONL2  STA    LTBYTE
+LFONL2: STA    LTBYTE
         RTS  
-LFONL3  LDU    LTPTR
+LFONL3: LDU    LTPTR
         CMPU   #TDATA
         BNE    LFONL4
         LDU    #TDATA+TLEN
-LFONL4  LEAU   -1,U
+LFONL4: LEAU   -1,U
         STU    LTPTR
         CLR    LTCNT
         LDA    ,U
         LSRA 
         BCC    LFONL5
         ADDA   #$80
-LFONL5  STA    LTBYTE
+LFONL5: STA    LTBYTE
         RTS  
 *
 * LEFT TERRAIN FUNCTION ON RIGHT SIDE
 *
-LFONR1  LDA    RTCNT
+LFONR1: LDA    RTCNT
         CMPA   #7
         BEQ    LFONR3
         INC    RTCNT
@@ -491,25 +491,25 @@ LFONR1  LDA    RTCNT
         LSRA 
         BCC    LFONR2
         ADDA   #$80
-LFONR2  STA    RTBYTE
+LFONR2: STA    RTBYTE
         RTS  
-LFONR3  LDU    RTPTR
+LFONR3: LDU    RTPTR
         CMPU   #TDATA
         BNE    LFONR4
         LDU    #TDATA+TLEN
-LFONR4  LEAU   -1,U
+LFONR4: LEAU   -1,U
         STU    RTPTR
         CLR    RTCNT
         LDA    ,U
         LSRA 
         BCC    LFONR5
         ADDA   #$80
-LFONR5  STA    RTBYTE
+LFONR5: STA    RTBYTE
         RTS  
 *
 * TERRAIN DATA TABLE
 *
-TDATA   FCB    $2A,$AA,$AA,$AA,$AA,$AA,$AB,$A1,$D5,$55,$55,$55,$55,$55,$AA,$BF
+TDATA:  FCB    $2A,$AA,$AA,$AA,$AA,$AA,$AB,$A1,$D5,$55,$55,$55,$55,$55,$AA,$BF
         FCB    $FF,$FF,$FF,$C0,$00,$00,$00,$55,$55,$57,$FF,$C0,$01,$55,$55,$55
         FCB    $55,$55,$55,$5F,$E0,$15,$55,$55,$57,$FF,$F0,$00,$15,$55,$5F,$FF
         FCB    $FF,$FF,$FF,$00,$00,$00,$00,$05,$55,$7F,$FF,$E0,$00,$05,$55,$55
@@ -529,7 +529,7 @@ TDATA   FCB    $2A,$AA,$AA,$AA,$AA,$AA,$AB,$A1,$D5,$55,$55,$55,$55,$55,$AA,$BF
 *
 * MINI TERRAIN
 *
-MTERR   FCB    $25,$70,$07,$26,$77,$00,$26,$07,$70,$24,$07,$70
+MTERR:  FCB    $25,$70,$07,$26,$77,$00,$26,$07,$70,$24,$07,$70
         FCB    $23,$07,$70,$23,$70,$07,$24,$07,$70,$25,$70,$07
         FCB    $26,$77,$00,$25,$07,$70,$24,$07,$70,$23,$07,$70
         FCB    $21,$07,$70,$22,$70,$07,$24,$77,$00,$24,$70,$07
@@ -565,7 +565,7 @@ MTERR   FCB    $25,$70,$07,$26,$77,$00,$26,$07,$70,$24,$07,$70
 *
 * PLAYER EXPLOSION X = PLAYER CENTER
 *
-PLEX    PULS   D
+PLEX:   PULS   D
         STD    PD2,U            ;SAVE RETURN ADDR
         STX    PCENT            ;SAVE PLAY CENTER
         LDD    #$0808
@@ -575,12 +575,12 @@ PLEX    PULS   D
 
 * INITIALIZE PIECES
         LDY    #TABLE
-PINIT1  LDA    PCENT            ;X POSITION
+PINIT1: LDA    PCENT            ;X POSITION
         CLRB 
         STD    PXPOST,Y
         LDA    PCENT+1          ;Y POSITION
         STD    PYPOST,Y
-PINIT2  LDA    LPSED            ;RANDOM NUMBER
+PINIT2: LDA    LPSED            ;RANDOM NUMBER
         LSRA 
         EORA   LPSED
         LSRA 
@@ -595,7 +595,7 @@ PINIT2  LDA    LPSED            ;RANDOM NUMBER
         BPL    PINIT3           ;FIND ABSOLUTE X VELOCITY
         COMA 
         COMB 
-PINIT3  PSHS   D                ;SAVE ABSOLUTE VELOCITY
+PINIT3: PSHS   D                ;SAVE ABSOLUTE VELOCITY
         LDA    LPSED2           ;RANDOM NUMBER 2
         LSRA 
         EORA   LPSED2
@@ -611,7 +611,7 @@ PINIT3  PSHS   D                ;SAVE ABSOLUTE VELOCITY
         BPL    PINIT4           ;FIND ABSOLUTE Y VELOCITY
         COMA 
         COMB 
-PINIT4  LSRA                    ;DIVIDE BY 2
+PINIT4: LSRA                    ;DIVIDE BY 2
         RORB 
         ADDD   ,S++             ;ADD TO ABSOLUTE X VELOCITY
         CMPD   #$016A           ;CHECK FOR CORNERS
@@ -626,15 +626,15 @@ PINIT4  LSRA                    ;DIVIDE BY 2
         STX    PCOLP
         LDA    #56              ;INITIALIZE COLOR COUNTER
         STA    PCOLC
-_PX1     LDA    #1               ;SLEEEP!!!!!!
+_PX1:    LDA    #1               ;SLEEEP!!!!!!
         LDX    #PX1A
         JMP    SLEEPP
-PX1A    LDX    #0               ;ALWAYS ZERO
+PX1A:   LDX    #0               ;ALWAYS ZERO
         LDY    #TABLE           ;INITIALIZE TABLE POINTER
         LDA    [PCOLP]          ;GET COLOR
         STA    PCRAM+$B         ;SET IN PSEUDO COLOR RAM
         BEQ    PX8              ;ZERO COLOR, QUIT
-PX2     LDU    ,Y               ;ERASE OLD PIECE
+PX2:    LDU    ,Y               ;ERASE OLD PIECE
         STX    ,U
         STX    $100,U
         LDD    PYVELT,Y         ;GET Y VELOCITY
@@ -654,12 +654,12 @@ PX2     LDU    ,Y               ;ERASE OLD PIECE
         LDD    #$BBBB           ;LEFT FLAVOR
         STD    [,Y]
         BRA    PX7
-PX6     LDU    ,Y
+PX6:    LDU    ,Y
         LDD    #$0B0B           ;RIGHT FLAVOR
         STD    ,U
         LDD    #$B0B0
         STD    $100,U
-PX7     LEAY   10,Y             ;NEXT PIECE
+PX7:    LEAY   10,Y             ;NEXT PIECE
         CMPY   #TABLE+10*PNBITS ;CHECK FOR LAST PIECE
         BNE    PX2              ;NO, LOOP
         DEC    PCOLC            ;NEXT COLOR COUNT
@@ -670,14 +670,14 @@ PX7     LEAY   10,Y             ;NEXT PIECE
         LDA    #4               ;RE-INITIALIZE COLOR COUNTER
         STA    PCOLC
         BRA    _PX1              ;CONTINUE
-PX8     JMP    [PD2,U]          ;RETURN
+PX8:    JMP    [PD2,U]          ;RETURN
 * PLAYER EXPLOSION COLOR TABLE
-PXCOL   FCB    $FF,$7F,$3F,$37,$2F,$27,$1F,$17,7,6,5,4,3,2,0
+PXCOL:  FCB    $FF,$7F,$3F,$37,$2F,$27,$1F,$17,7,6,5,4,3,2,0
 *
 *WAVE DATA
 *MAX,MIN,INTRADELT,INTERDELT
 *W1,W2,W3,W4
-WVTAB_table
+WVTAB_table:
         FCB    20,0,0,0
         FCB    15,20,20,20      ;LANDERS
         FCB    3,0,0,0

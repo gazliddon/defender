@@ -1,0 +1,13 @@
+[vars]
+OUT_DIR = "roms"
+
+[[targets]]
+name = "main"
+cpu = "Cpu6809"
+mem-size = 94208
+project-file = "gasmsrc/main.gazm"
+
+[[targets]]
+name = "sound"
+cpu = "Cpu6800"
+project-file = "gasmsrc/sound.gazm"

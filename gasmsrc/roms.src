@@ -22,7 +22,7 @@
 	;; version of defender
 	;; Urgh, defend_6 is defend_6 uo until $778
 	;; the rest is defend_7 EXCEPT $17 which is a $7f0
-	section(defend_6 + $778)
+	rom_offset(defend_6 + $778)
 		grabmem defend_7 + $778,$78
 		fcb $17
 		grabmem defend_7 + $7f1, $f
@@ -30,22 +30,22 @@
 	;; Patch needed for defend_12
 	poke(defend_12 + $700, $c3)
 
-	section(defend_11 + $450)
+	rom_offset(defend_11 + $450)
 		incbin "unknown.bin",0,$40
 		rmb $122
 		incbin "unknown.bin", $122 + $40, $24e
 
-    write_rom(1,$800)
-    write_rom(2,$1000)
-    write_rom(3,$1000)
-    write_rom(4,$800)
-    write_rom(6,$800)
-    write_rom(7,$800)
-    write_rom(8,$800)
-    write_rom(9,$800)
-    write_rom(10,$800)
-    write_rom(11,$800)
-    write_rom(12,$800)
+    writebin "$(OUT_DIR)/defend.1", defend_1, $800
+    writebin "$(OUT_DIR)/defend.2", defend_2, $1000
+    writebin "$(OUT_DIR)/defend.3", defend_3, $1000
+    writebin "$(OUT_DIR)/defend.4", defend_4, $800
+    writebin "$(OUT_DIR)/defend.6", defend_6, $800
+    writebin "$(OUT_DIR)/defend.7", defend_7, $800
+    writebin "$(OUT_DIR)/defend.8", defend_8, $800
+    writebin "$(OUT_DIR)/defend.9", defend_9, $800
+    writebin "$(OUT_DIR)/defend.10", defend_10, $800
+    writebin "$(OUT_DIR)/defend.11", defend_11, $800
+    writebin "$(OUT_DIR)/defend.12", defend_12, $800
 
 	;; The end!
 

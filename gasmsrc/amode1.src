@@ -35,11 +35,11 @@ macro STILOB(a,b,c) {
         LDD    #0               ;VELOCITY
         STD    OXV,X
         STD    OYV,X
-        LDD    #|b|              ;X
+        LDD    #b              ;X
         STD    OX16,X
-        LDD    #|c|
+        LDD    #c
         STD    OY16,X
-        LDD    #|a|              ;PICTURE
+        LDD    #a              ;PICTURE
         STD    OPICT,X
         STX    OPTR             ;AND APPEND TO LIST
 } 
@@ -51,8 +51,8 @@ macro STILOB(a,b,c) {
 ;         ENDM 
 
 macro NAPP (a,b) {
-        LDA    #|a|
-        LDX    #|b|
+        LDA    #a
+        LDX    #b
         JMP    SLEEPP
         }
 
@@ -65,8 +65,8 @@ macro NAPP (a,b) {
 ; Long JSR to another bank
 macro MLJSR   (bank,func) {
         JSR    LJSRV
-        FDB    |func|
-        FCB    |bank|
+        FDB    func
+        FCB    bank
 }
 
 
@@ -75,53 +75,53 @@ macro MLJSR   (bank,func) {
 ***  SAMRAM
 *
 
-TEMPA   RMB    1
-TEMPB   RMB    1
-XTEMPS  RMB    2
-CURSRS  RMB    2
-CUREND  RMB    2
-LGOFLG  RMB    1
-LGOPTR  RMB    2
-DEFSPT  RMB    2
-DEFDPT  RMB    2
-WX      RMB    2
-DEFRPT  RMB    2
-DCOLOR  RMB    1
-LEN     RMB    1
-PIX     RMB    1
-ENTFLG  RMB    1
-INIDIR  RMB    1
-INITN   RMB    1
-PSCORE  RMB    2
-STALT   RMB    1
-UDDEL   RMB    1
-UDCNT   RMB    1
-UDSFLG  RMB    1
-SPOINT  RMB    2
-OCRED   RMB    1
-ICREDF  RMB    1
-FIRFLG  RMB    1
-FIRCNT  RMB    1
+TEMPA:  RMB    1
+TEMPB:  RMB    1
+XTEMPS: RMB    2
+CURSRS: RMB    2
+CUREND: RMB    2
+LGOFLG: RMB    1
+LGOPTR: RMB    2
+DEFSPT: RMB    2
+DEFDPT: RMB    2
+WX:     RMB    2
+DEFRPT: RMB    2
+DCOLOR: RMB    1
+LEN:    RMB    1
+PIX:    RMB    1
+ENTFLG: RMB    1
+INIDIR: RMB    1
+INITN:  RMB    1
+PSCORE: RMB    2
+STALT:  RMB    1
+UDDEL:  RMB    1
+UDCNT:  RMB    1
+UDSFLG: RMB    1
+SPOINT: RMB    2
+OCRED:  RMB    1
+ICREDF: RMB    1
+FIRFLG: RMB    1
+FIRCNT: RMB    1
 
 ***  LEDRAM
 
-LASPRC  RMB    2                ;LASER PROCESS
-MANPTR  RMB    2                ;MAN OBJECT
-SHIPTR  RMB    2                ;PLAYER OBJECT
-ENEMYP  RMB    2                ;BAD GUY OBJECT
-MANFRF  RMB    1                ;FRAMES OF FREE FALL
-P500OB  RMB    2                ;500 PT. OBJECT
-OTABPT  RMB    2                ;TABLE OF OBJECTS POINTER
-LSTATE  RMB    2                ;EXTRA STATE FOR THE LASER ROUTINE
-TEXPTR  RMB    2
-TEXTMP  RMB    2
+LASPRC: RMB    2                ;LASER PROCESS
+MANPTR: RMB    2                ;MAN OBJECT
+SHIPTR: RMB    2                ;PLAYER OBJECT
+ENEMYP: RMB    2                ;BAD GUY OBJECT
+MANFRF: RMB    1                ;FRAMES OF FREE FALL
+P500OB: RMB    2                ;500 PT. OBJECT
+OTABPT: RMB    2                ;TABLE OF OBJECTS POINTER
+LSTATE: RMB    2                ;EXTRA STATE FOR THE LASER ROUTINE
+TEXPTR: RMB    2
+TEXTMP: RMB    2
 
         ORG    $B300            ;USE TERRAIN AREA
 
-DEFDSC  RMB    4                ;"DEFENDER" WHOLE DESCRIPTER
-DEFRAM  RMB    BLKLEN*15        ;"DEFENDER" OBJECT BLOCKS
-DEFPIC  RMB    4*15             ;"DEFENDER" PICTURE DESCRIPTERS
-DEFBLK  RMB    24*60            ;"DEFENDER" DATA
+DEFDSC: RMB    4                ;"DEFENDER" WHOLE DESCRIPTER
+DEFRAM: RMB    BLKLEN*15        ;"DEFENDER" OBJECT BLOCKS
+DEFPIC: RMB    4*15             ;"DEFENDER" PICTURE DESCRIPTERS
+DEFBLK: RMB    24*60            ;"DEFENDER" DATA
 
 
 *  EQUATES
@@ -139,7 +139,7 @@ AMTYPE  EQU    0
 *
 *HALL OF FAME ENTRY
 *
-HALLOF  JSR    GNCIDE           ;KILL ALL PROCESSES
+HALLOF: JSR    GNCIDE           ;KILL ALL PROCESSES
         LDA    #$FF             ;SYSTEM STATUS
         STA    STATUS
         JSR    STINIT           ;REINITIALIZE STARS
@@ -153,7 +153,7 @@ HALLOF  JSR    GNCIDE           ;KILL ALL PROCESSES
         NEWP   ( CREDS,AMTYPE )     ;TURN ON CREDITS
         LDY    #P1SCR           ;START WITH PLAYER 1
         LDA    #1
-HALL1   STA    PNUMB            ;PLAYER NUMBER
+HALL1:  STA    PNUMB            ;PLAYER NUMBER
         STY    PSCORE           ;PLAYER SCORE ADDRESS
         LDX    #THSTAB+12*7     ;TODAYS EIGHTH SCORE
         JSR    CPXCY            ;COMPARE
@@ -165,20 +165,20 @@ HALL1   STA    PNUMB            ;PLAYER NUMBER
         BNE    HALL1A
         JSR    P1SW             ;UPRIGHT SCREEN
         BRA    HALL1B
-HALL1A  JSR    P2SW
-HALL1B  LDB    #$85             ;LIGHT BLUE LETTERS
+HALL1A: JSR    P2SW
+HALL1B: LDB    #$85             ;LIGHT BLUE LETTERS
         STB    PCRAM+1
         LDA    #$3E             ;TODAYS SOUND - PHANTOM
         LDX    #THSTAB          ;TODAYS TOP SCORE
         JSR    CPXCY            ;COMPARE
         BHS    HALL2            ;NOT THE BEST?
         LDA    #$3D             ;HIGH SCORE SOUND - TOCCATA
-HALL2   LDX    #$CC02           ;SOUND PIAS
+HALL2:  LDX    #$CC02           ;SOUND PIAS
         LDB    #$3F             ;CLEAR LINES
         JSR    STBXBV
         LDB    #$24             ;SELECT ORGAN
         JSR    STBXBV
-HALL3   DECB                    ;DELAY
+HALL3:  DECB                    ;DELAY
         BNE    HALL3
         LDB    #$3F             ;CLEAR LINES
         JSR    STBXBV
@@ -207,12 +207,12 @@ HALL3   DECB                    ;DELAY
         CLR    INITN            ;ZERO INITIALS COUNTER
         JSR    HOFUL            ;UNDERLINE INITIALS
 *FIRE SWITCH
-HALL3A  CLRA 
+HALL3A: CLRA
         STA    FIRCNT           ;ZERO SWITCH OPEN COUNTER
         STA    FIRFLG           ;CLEAR SWITCH OPEN FLAG
-HALL3B  
-NAPP   ( 1,HALL4 )          ;SLEEP 1
-HALL4   LDA    PIA21            ;CHECK FIRE SWITCH
+HALL3B:
+        NAPP   ( 1,HALL4 )          ;SLEEP 1
+HALL4:  LDA    PIA21            ;CHECK FIRE SWITCH
         BITA   #1
         BNE    HALL5            ;CLOSED?
         TST    STALT            ;CHECK STALL TIMER
@@ -223,7 +223,7 @@ HALL4   LDA    PIA21            ;CHECK FIRE SWITCH
         BNE    HALL3B           ;NO?, GO TO SLEEP
         STA    FIRFLG           ;YES?, SET SWITCH OPEN FLAG
         BRA    HALL3B           ;GO TO SLEEP
-HALL5   CLR    FIRCNT           ;ZERO SWITCH OPEN COUNTER
+HALL5:  CLR    FIRCNT           ;ZERO SWITCH OPEN COUNTER
         TST    FIRFLG           ;CHECK SWITCH OPEN FLAG
         BEQ    HALL3B           ;NOT SET?, GO TO SLEEP
         LDA    #20              ;RESET STALL TIMER
@@ -233,7 +233,7 @@ HALL5   CLR    FIRCNT           ;ZERO SWITCH OPEN COUNTER
         LDA    INITN            ;CHECK IF LAST
         CMPA   #3
         BNE    HALL3A           ;WAIT FOR NEXT FIRE SWITCH
-HALL6   JSR    GNCIDE           ;KILL PROCESSES
+HALL6:  JSR    GNCIDE           ;KILL PROCESSES
         LDX    #THSTAB+12*6     ;TODAYS SEVENTH SCORE
         LDU    #THSTAB-12       ;ABOVE TODAYS TOP SCORE
         JSR    HOFAS            ;ADD SCORE TO LIST
@@ -243,7 +243,7 @@ HALL6   JSR    GNCIDE           ;KILL PROCESSES
         LDX    #CRHSTD+12*6     ;ALL TIME SEVENTH SCORE
         LDU    #CRHSTD-12       ;ABOVE ALL TIME TOP SCORE
         JSR    HOFAS            ;ADD SCORE TO LIST
-HALL12  LDY    #P2SCR          ;PLAYER TWO
+HALL12: LDY    #P2SCR          ;PLAYER TWO
         LDA    PNUMB
         INCA 
         CMPA   #3               ;CHECK IF DONE
@@ -251,21 +251,21 @@ HALL12  LDY    #P2SCR          ;PLAYER TWO
         TST    ENTFLG           ;CHECK IF ENTRY WAS MADE
         BNE    HALL13
         NAPP   ( $FF,HALL13 )       ;NO ENTRY, SLEEP 4 SECS
-HALL13  JMP    HALDIS           ;ATTRACT MODE NOW
+HALL13: JMP    HALDIS           ;ATTRACT MODE NOW
 *
 *COMPARE NIBBLES AT X BLOCK 0 WITH SCORE AT Y
 *
-CPXCY   PSHS   D,X              ;SAVE REGISTERS
+CPXCY:  PSHS   D,X              ;SAVE REGISTERS
         JSR    RCMOSD           ;READ NIBBLES AT X TO D
         CMPD   1,Y              ;A DIFFERENCE?
         BNE    CPXY1
         JSR    RCMOSA           ;CHECK NEXT NIBBLES
         CMPA   3,Y
-CPXY1   PULS   X,D,PC           ;RESTORE REGISTERS, RETURN
+CPXY1:  PULS   X,D,PC           ;RESTORE REGISTERS, RETURN
 *
 *HALL OF FAME INITIALS DISPLAY
 *
-HOFIN   LDX    #$46AC           ;TOP LEFT OF INITIALS
+HOFIN:  LDX    #$46AC           ;TOP LEFT OF INITIALS
         LDD    #$1408           ;SIZE OF INITIALS
         JSR    BLKCLR           ;ERASE BLOCK
         LDU    #INITSSV          ;INITIALS TEXT VECTOR
@@ -274,15 +274,15 @@ HOFIN   LDX    #$46AC           ;TOP LEFT OF INITIALS
 *
 *HALL OF FAME - UNDERLINE INITIALS
 *
-HOFUL   CLR    TEMPA            ;INITIAL COUNTER
+HOFUL:  CLR    TEMPA            ;INITIAL COUNTER
         LDX    #$45B7           ;STARTING ADDRESS
-HOFUL1  LDU    #$1111           ;NORMAL COLOR
+HOFUL1: LDU    #$1111           ;NORMAL COLOR
         LDA    TEMPA
         CMPA   INITN            ;IS THIS ACTIVE INITIAL
         BNE    HOFUL2
         LDU    #$DDDD           ;BLINK COLOR FOR ACTIVE INITIAL
-HOFUL2  LDD    #$0400           ;LENGTH OF UNDER LINE
-HOFUL3  STU    D,X              ;DRAW UNDER LINE
+HOFUL2: LDD    #$0400           ;LENGTH OF UNDER LINE
+HOFUL3: STU    D,X              ;DRAW UNDER LINE
         DECA 
         BNE    HOFUL3
         INC    TEMPA            ;NEXT INITIAL
@@ -294,21 +294,21 @@ HOFUL3  STU    D,X              ;DRAW UNDER LINE
 *HALL OF FAME -  ADD SCORE AND INITIALS  X=BOTTOM OF LIST
 *    TO LIST    U=TOP OF LIST
 *
-HOFAS   STU    XTEMPS           ;SAVE TOP OF LIST ADDRESS
+HOFAS:  STU    XTEMPS           ;SAVE TOP OF LIST ADDRESS
         LDY    PSCORE           ;GET PLAYER SCORE ADDRESS
-HOFAS1  BSR    CPXCY            ;COMPARE
+HOFAS1: BSR    CPXCY            ;COMPARE
         BHS    HOFAS2
         BSR    HOFMD            ;MOVE SCORE DOWN ONE STEP
         LEAX   -12,X            ;NEXT SCORE UP
         CMPX   XTEMPS           ;ABOVE TOP SCORE?
         BHI    HOFAS1
-HOFAS2  LEAX   12,X             ;ONE STEP DOWN
+HOFAS2: LEAX   12,X             ;ONE STEP DOWN
         LDD    1,Y              ;STORE SCORE
         JSR    WCMOSD
         LDA    3,Y
         JSR    WCMOSA
         LDU    #INITS           ;GET INITIALS ADDRESS
-HOFAS3  LDA    ,U               ;GET INITIAL
+HOFAS3: LDA    ,U               ;GET INITIAL
         JSR    WCMOSA           ;STORE IT
         LEAU   2,U              ;NEXT INITIAL
         CMPU   #INITS+6         ;DONE?
@@ -318,8 +318,8 @@ HOFAS3  LDA    ,U               ;GET INITIAL
 *HALL OF FAME - MOVE A SCORE AND INITIALS
 *    DOWN ONE STEP  X=OLD ADDRESS
 *
-HOFMD   PSHS   X                ;SAVE OLD POSITION
-HOFMD1  JSR    RCMOSD           ;GET 4 NIBBLES
+HOFMD:  PSHS   X                ;SAVE OLD POSITION
+HOFMD1: JSR    RCMOSD           ;GET 4 NIBBLES
         LEAX   8,X              ;MOVE POINTER TO DESTINATION
         JSR    WCMOSD           ;STORE 4 NIBBLES
         LEAX   -24,X            ;CHECK IF DONE
@@ -327,44 +327,44 @@ HOFMD1  JSR    RCMOSD           ;GET 4 NIBBLES
         BEQ    HOFMD2
         LEAX   12,X             ;BACK FOR NEXT NIBBLES
         BRA    HOFMD1
-HOFMD2  PULS   X,PC             ;RESTORE STACK, RETURN
+HOFMD2: PULS   X,PC             ;RESTORE STACK, RETURN
 *
 *HALL OF FAME STALL TIMER
 *
-HOFST   DEC    STALT            ;COUNT DOWN STALL TIMER
+HOFST:  DEC    STALT            ;COUNT DOWN STALL TIMER
         NAPP   ( 60,HOFST )         ;SLEEP 1 SECOND
 *
 *HALL OF FAME COLOR BLINK
 *
-HOFBL   LDA    PCRAM+$D         ;GET BLINKING COLOR
+HOFBL:  LDA    PCRAM+$D         ;GET BLINKING COLOR
         BNE    HOFBL1           ;ON?
         LDA    PCRAM+1          ;MAKE SAME AS NORMAL COLOR
         BRA    HOFBL2
-HOFBL1  CLRA                     ;TURN OFF
-HOFBL2  STA    PCRAM+$D         ;CHANGE COLOR
+HOFBL1: CLRA                     ;TURN OFF
+HOFBL2: STA    PCRAM+$D         ;CHANGE COLOR
         NAPP   ( 15,HOFBL )         ;BLINK PERIOD
 *
 *HALL OF FAME UP DOWN STICK HANDLER
 *
-HOFUD   CLR    INIDIR           ;ZERO INITIALS DIRECTION
-HOFUD1  LDA    PIA21            ;GET PIA DOWN SIDE
+HOFUD:  CLR    INIDIR           ;ZERO INITIALS DIRECTION
+HOFUD1: LDA    PIA21            ;GET PIA DOWN SIDE
         BITA   #$80             ;CHECK DOWN
         BEQ    HOFUD2
         LDA    #$FF             ;DOWN DIRECTION
         BRA    HOFUD4
-HOFUD2  LDA    PIA31            ;GET PIA UP SIDE
+HOFUD2: LDA    PIA31            ;GET PIA UP SIDE
         BITA   #1               ;CHECK UP
         BEQ    HOFUD3
         LDA    #1               ;UP DIRECTION
         BRA    HOFUD4
-HOFUD3  CLR    INIDIR           ;NO CHANGE
+HOFUD3: CLR    INIDIR           ;NO CHANGE
         BRA    HOFUD8           ;SLEEP
-HOFUD4  CMPA   INIDIR           ;CHECK IF KNOWN
+HOFUD4: CMPA   INIDIR           ;CHECK IF KNOWN
         BNE    HOFUD9           ;NOT KNOWN?
         DEC    UDCNT            ;KNOWN?, COUNT DELAY
         BNE    HOFUD8           ;STILL COUNTING?, SLEEP
 *CHANGE LETTER
-HOFUD5  LDX    #INITS           ;GET ACTIVE INITIALS ADDRESS
+HOFUD5: LDX    #INITS           ;GET ACTIVE INITIALS ADDRESS
         LDB    INITN
         ASLB 
         ABX  
@@ -373,20 +373,20 @@ HOFUD5  LDX    #INITS           ;GET ACTIVE INITIALS ADDRESS
         CMPA   #$3F             ;TOO LOW?
         BNE    HOFUD6
         LDA    #$5A             ;BACK TO Z
-HOFUD6  CMPA   #$5B             ;TOO HIGH?
+HOFUD6: CMPA   #$5B             ;TOO HIGH?
         BNE    HOFUD7
         LDA    #$40             ;BACK TO SPACE
-HOFUD7  STA    ,X               ;SAVE NEW INITIAL
+HOFUD7: STA    ,X               ;SAVE NEW INITIAL
         JSR    HOFIN            ;UPDATE INITIALS DISPLAY
         LDA    UDDEL            ;GET LAST DELAY
         LSRA                    ;DECAY IT
         ADDA   #5               ;TOP SPEED LIMIT
         STA    UDDEL            ;SAVE NEW DELAY
         STA    UDCNT            ;INITIALIZE COUNTER
-HOFUD8  
-NAPP   ( 1,HOFUD1 )         ;SLEEP 1
+HOFUD8:
+        NAPP   ( 1,HOFUD1 )         ;SLEEP 1
 *NEW DIRECTION
-HOFUD9  STA    INIDIR           ;NEW DIRECTION
+HOFUD9: STA    INIDIR           ;NEW DIRECTION
         LDA    #55              ;PREINITIAL DELAY
         STA    UDDEL
         LDA    #3               ;FIRST LETTER DELAY
@@ -399,7 +399,7 @@ HOFUD9  STA    INIDIR           ;NEW DIRECTION
 *
 *HALL OF FAME DISPLAY
 *
-HALDIS  CLR    HSRFLG           ;CLEAR HIGH SCORE RESET FLAG
+HALDIS: CLR    HSRFLG           ;CLEAR HIGH SCORE RESET FLAG
         JSR    GNCIDE           ;KILL ALL PROCESSES
         JSR    DEFNNN           ;EXPAND "DEFENDER" DATA
         JSR    SCRCLR           ;CLEAR ACTIVE SCREEN
@@ -414,11 +414,11 @@ HALDIS  CLR    HSRFLG           ;CLEAR HIGH SCORE RESET FLAG
         LDU    #$1111           ;UNDERLINE COLOR
         LDX    #$1E7B           ;LEFT ADDERSS
         LDD    #$5F00           ;OFFSET OF RIGHT END, RIGHT UNDERLINE
-HALD1   STU    D,X
+HALD1:  STU    D,X
         CMPA   #$41             ;OFFSET OF LEFT END, RIGHT UNDERLINE
         BNE    HALD2
         LDA    #$1F             ;OFFSET OF RIGHT END, LEFT UNDERLINE
-HALD2   DECA 
+HALD2:  DECA
         BPL    HALD1
 *
         LDA    #$2F             ;SLASH FOR PSEUDO-WORDS
@@ -448,24 +448,24 @@ HALD2   DECA
         NEWP   ( COLR,AMTYPE )      ;LASER COLOR LETTERS
         LDA    #60              ;DELAY TIMER
         STA    STALT
-HALD3   TST    ICREDF           ;CHECK FOR INCREASE IN CREDITS
+HALD3:  TST    ICREDF           ;CHECK FOR INCREASE IN CREDITS
         BNE    HALD4            ;YES?, GIVE INSTRUCTIONS
         TST    HSRFLG           ;CHECK FOR HIGH SCORE RESET
         LBNE   HALDIS           ;YES?, HALL OF FAME AGAIN
         DEC    STALT            ;TIME OUT?
         BEQ    HALD4
         NAPP   ( 10,HALD3 )         ;NOPE, NOT YET
-HALD4   BRA    LEDRET           ;ON TO INSTUCTIONS
+HALD4:  BRA    LEDRET           ;ON TO INSTUCTIONS
 *
 *HALL OF FAME DISPLAY ONE TABLE  U=DATA LINE MESSAGE VECTOR
 *  SPOINT=SCREEN ADDRESS  XTEMPS=TABLE DATA ADDRESS
 *
-HALDT   LDA    #$31             ;INITIALIZE RANK NUMBER
+HALDT:  LDA    #$31             ;INITIALIZE RANK NUMBER
         STA    PNUMB
-HALDT1  CLRA                    ;CLEAR LEADING ZERO NOT FLAG
+HALDT1: CLRA                    ;CLEAR LEADING ZERO NOT FLAG
         LDY    #SCOREN          ;SCORE PSEUDO WORD ADDRESS
         LDX    XTEMPS           ;GET TABLE DATA POINTER
-HALDT2  JSR    LDBXBV           ;GET SCORE NIBBLE
+HALDT2: JSR    LDBXBV           ;GET SCORE NIBBLE
         LEAX   1,X              ;ADVANCE DATA POINTER
         ANDB   #$F              ;REMOVE GARBAGE
         BNE    HALDT3           ;NOT ZERO?, DISPLAY
@@ -473,9 +473,9 @@ HALDT2  JSR    LDBXBV           ;GET SCORE NIBBLE
         BNE    HALDT3           ;SET?, DISPLAY ZERO
         LDB    #$40             ;REPLACE LEADING ZERO WITH SPACE
         BRA    HALDT4           ;DISPLAY
-HALDT3  INCA                    ;SET LEADING ZERO FLAG NOT FLAG
+HALDT3: INCA                    ;SET LEADING ZERO FLAG NOT FLAG
         ADDB   #$30             ;CHANGE TO ASCII NUMBER
-HALDT4  STB    ,Y+              ;STORE IN PSEUDO WORD
+HALDT4: STB    ,Y+              ;STORE IN PSEUDO WORD
         CMPY   #SCOREN+6        ;CHECK IF SCORE DONE?
         BNE    HALDT2
         JSR    RCMOSD           ;GET FIRST 2 INITIALS
@@ -497,7 +497,7 @@ HALDT4  STB    ,Y+              ;STORE IN PSEUDO WORD
 *INSTRUCTION PAGE
 *
 
-LEDRET  JSR    GNCIDE           ;KILL ANY EXCESS
+LEDRET: JSR    GNCIDE           ;KILL ANY EXCESS
         JSR    SCINIT           ;GET THE WORLD,SCANNER AND TERRAIN
         LDA    #$D9             ;SET STATUS
         STA    STATUS
@@ -535,18 +535,18 @@ LEDRET  JSR    GNCIDE           ;KILL ANY EXCESS
         JSR    APVCT            ;MAKE HIM MATERIALIZE
         STX    ENEMYP
         NAPP   ( $E6,AMODE1 )       ;WAIT FOR HIM TO REACH MAN
-AMODE1  LDD    #$FF50           ;GOING UP!
+AMODE1: LDD    #$FF50           ;GOING UP!
         LDX    ENEMYP           ;GET THE GUYS BLOCK
         STD    OYV,X
         LDX    MANPTR
         STD    OYV,X            ;HIS TOO.
         NAPP   ( $A0,AMODE2 )       ;WAIT FOR HIM TO BE IN LINE WITH THE LASER.
-AMODE2  
-NEWP   ( LASRS,AMTYPE )
+AMODE2:
+        NEWP   ( LASRS,AMTYPE )
         STX    LASPRC           ;SAVE NEW PROCESS ID.
         NAPP   ( $15,AMODE3 )
 
-SCINIT  LDA    #$FF
+SCINIT: LDA    #$FF
         STA    STATUS
         JSR    OINIT            ;INITIALIZE OBJEX PLEASE
         JSR    SCRCLR
@@ -561,16 +561,16 @@ SCINIT  LDA    #$FF
         STX    PLAXC            ;FOR SCANNER
         RTS  
 
-KLASUB  LDX    LASPRC           ;TIME TO KILL THE LASER
+KLASUB: LDX    LASPRC           ;TIME TO KILL THE LASER
         LDU    LSTATE           ;KILL A LASER CODE
         CLRA 
-AMODE6  STA    0,U
+AMODE6: STA    0,U
         LEAU   $100,U
         CMPU   PD,X
         BLS    AMODE6
         JMP    KILL             ;KILL THE LASER PROCESS
 
-AMODE3  BSR    KLASUB
+AMODE3: BSR    KLASUB
         LDX    ENEMYP           ;TIME TO BLOW UP THE ENEMY
         JSR    KILLOB
         JSR    XSVCT            ;BLOW UP THE BASTARD
@@ -584,7 +584,7 @@ AMODE3  BSR    KLASUB
         LDX    MANPTR           ;MANS POINTER
         LDD    #0               ;NO Y VEL
         STD    OYV,X            ;FOR EUGENE.
-AMODE4  LDX    MANPTR           ;GET THE MANS PTR
+AMODE4: LDX    MANPTR           ;GET THE MANS PTR
         LDD    OYV,X            ;GET HIS VELOCITY
         ADDD   #0008            ;MAKE IT FASTER
         STD    OYV,X            ;AND PUT IT BACK.
@@ -595,8 +595,8 @@ AMODE4  LDX    MANPTR           ;GET THE MANS PTR
 *  INTERSECTION OF SHIP AND MAN
 *
 
-AMODE5  
-STILOB  ( C5P1,$1DFF,$9000 ) ;500 PTS.
+AMODE5:
+        STILOB  ( C5P1,$1DFF,$9000 ) ;500 PTS.
         LDD    #$0
         STD    OBJCOL,X
         STX    P500OB
@@ -612,7 +612,7 @@ STILOB  ( C5P1,$1DFF,$9000 ) ;500 PTS.
         STD    OY16,X
         STU    OYV,X
         NAPP   ( $50,AMODE7 )
-AMODE7  LDX    P500OB
+AMODE7: LDX    P500OB
         LDD    #$E000
         STD    OY16,X           ;MOVE THE 500 DOWN
         LDD    #$1C00
@@ -628,7 +628,7 @@ AMODE7  LDX    P500OB
         LDD    #$FE80
         STD    OYV,X            ;MOVE SHIP BACK
         NAPP   ( $60,AMODE8 )
-AMODE8  LDX    SHIPTR
+AMODE8: LDX    SHIPTR
         LDD    #PLAPIC
         STD    OPICT,X
         LDD    #0
@@ -644,7 +644,7 @@ AMODE8  LDX    SHIPTR
 
         LDU    #ENMYTB          ;TABLE OF OBJECTS.
 
-AMOD12  JSR    GETOB            ;OBJECT PLEASE*****************BSO BONER***
+AMOD12: JSR    GETOB            ;OBJECT PLEASE*****************BSO BONER***
         FCB    $EC,$C9,$00,$0C  ;(LDD OLEN,U)GET THE OBJECT PICTURE
         STD    OPICT,X
         FCB    $EC,$C9,$00,$24  ;(LDD 3*OLEN,U)
@@ -661,11 +661,11 @@ AMOD12  JSR    GETOB            ;OBJECT PLEASE*****************BSO BONER***
         STU    OTABPT           ;SAVE OUR TABLE POINTER
         STX    ENEMYP           ;SAVE THE GUYS POINTER.
         NAPP   ( $5F,AMOD10 )       ;WAIT FOR IN LINE WITH LASER
-AMOD10  
-NEWP   ( LASRS,AMTYPE )
+AMOD10:
+        NEWP   ( LASRS,AMTYPE )
         STX    LASPRC           ;SAVE THE PROCESS POINTER.
         NAPP   ( $17,AMOD11 )
-AMOD11  JSR    KLASUB           ;TRASH THE LASER
+AMOD11: JSR    KLASUB           ;TRASH THE LASER
         LDX    ENEMYP           ;GET THE GUY
         JSR    KILLOB           ;FREE IT
         JSR    GETOB            ;GET IT BACK
@@ -681,27 +681,27 @@ AMOD11  JSR    KLASUB           ;TRASH THE LASER
         JSR    APVCT            ;APPEARANCE HERE PLEASE.
         STU    OTABPT
         NAPP   ( $20,BMODE2 )
-BMODE2  LDX    TEXPTR
+BMODE2: LDX    TEXPTR
         LEAX   2,X
         STX    TEXPTR           ;PUT THE TEXT DOWN
         NAPP   ( $20,BMODE3 )
-BMODE3  LDU    OTABPT
+BMODE3: LDU    OTABPT
         CMPU   #OTABND          ;END
         LBNE   AMOD12
         NAPP   ( $FF,AMOD13 )
-AMOD13  
-NAPP   ( $FF,AMODES )       ;DO IT AGAIN!
+AMOD13:
+        NAPP   ( $FF,AMODES )       ;DO IT AGAIN!
 
-LASRS   LDX    SHIPTR           ;GET SHIP
+LASRS:  LDX    SHIPTR           ;GET SHIP
         LDX    OBJX,X           ;GET SCREEN COORDS
-LASRR   LEAX   $704,X
+LASRR:  LEAX   $704,X
         STX    PD,U
         STX    PD+2,U
         STX    LSTATE
-LAS0    LDA    #4
+LAS0:   LDA    #4
         LDX    PD,U
         LDB    #$11
-LAS1    STB    ,X
+LAS1:   STB    ,X
         LEAX   $100,X
         DECA 
         BNE    LAS1
@@ -712,9 +712,9 @@ LAS1    STB    ,X
         CMPY   #FISEND-3
         BLO    LAS2
         LDY    #FISTAB
-LAS2    LDX    PD+2,U
+LAS2:   LDX    PD+2,U
         LDA    #3
-LAS3    LDB    ,Y+
+LAS3:   LDB    ,Y+
         STB    ,X
         LEAX   $100,X
         DECA 
@@ -722,18 +722,18 @@ LAS3    LDB    ,Y+
         STY    FISX
         STX    PD+2,U
         LDX    LSTATE
-LAS4    CLR    ,X
+LAS4:   CLR    ,X
         LEAX   $100,X
         STX    LSTATE
         NAPP   ( 1,LAS0 )
 
-TEXTP   LDY    #TEXTAB          ;START OF TABLE****************BSO BONER**********
-TEXTP1  FCB    $EE,$A9,$00,$0E  ;(LDU TENT,Y) GET MESSAGE VECTOR**********
+TEXTP:  LDY    #TEXTAB          ;START OF TABLE****************BSO BONER**********
+TEXTP1: FCB    $EE,$A9,$00,$0E  ;(LDU TENT,Y) GET MESSAGE VECTOR**********
         LDX    ,Y++             ;GET ADDRESS*******************BSO BONER**********
         MLJSR  ( 2,WTEXTB )         ;WRITE THIS ONE.
         STY    TEXTMP           ;SAVE PTR
         NAPP   ( 6,TEXTP2 )
-TEXTP2  LDY    TEXTMP           ;GET IT BACK
+TEXTP2: LDY    TEXTMP           ;GET IT BACK
         CMPY   TEXPTR           ;ENOUGH???
         BNE    TEXTP1           ;NOPE...DO ANOTHER
         BRA    TEXTP            ;AND CONTINUE
@@ -741,7 +741,7 @@ TEXTP2  LDY    TEXTMP           ;GET IT BACK
 *
 *WILLIAMS PAGE
 *
-AMODES  JSR    GNCIDE
+AMODES: JSR    GNCIDE
         CLR    ICREDF           ;CLEAR CREDIT INCREASE FLAG
         LDA    #$FB
         STA    STATUS
@@ -754,20 +754,20 @@ AMODES  JSR    GNCIDE
         LDA    #$3F
         STA    PCRAM+$C
 
-WILLI   JMP    LOGO             ;SAM STUFF
+WILLI:  JMP    LOGO             ;SAM STUFF
 
 *
 *WILLIAMS LOGO
 *
-LOGO    JSR    DEFNNN           ;EXPAND "DEFENDER" DATA
+LOGO:   JSR    DEFNNN           ;EXPAND "DEFENDER" DATA
         LDA    #3               ;#BYTES PER SCREEN
         STA    LGOFLG
         LDX    #LGOTAB
         STX    LGOPTR
-LOGO0   LDA    LGOFLG
+LOGO0:  LDA    LGOFLG
         STA    TEMPB
         LDY    LGOPTR
-LOGO1   LDA    ,Y+
+LOGO1:  LDA    ,Y+
         CMPA   #$AA             ;DATA OR INSTRUCTION?
         BLS    LOGO3
 *INSTRUCTION
@@ -780,19 +780,19 @@ LOGO1   LDA    ,Y+
         CLRA 
         BRA    LOGO7
 *DATA
-LOGO3   ASLA                    ;MOVE CURSER
+LOGO3:  ASLA                    ;MOVE CURSER
         BCC    LOGO4
         DEC    CURSRS
-LOGO4   ASLA 
+LOGO4:  ASLA
         BCC    LOGO5
         INC    CURSRS
-LOGO5   ASLA 
+LOGO5:  ASLA
         BCC    LOGO6
         DEC    CURSRS+1
-LOGO6   ASLA 
+LOGO6:  ASLA
         BCC    LOGO7
         INC    CURSRS+1
-LOGO7   STA    TEMPA            ;SAVE DATA
+LOGO7:  STA    TEMPA            ;SAVE DATA
 *WRITE TO SCEEN
         LDD    CURSRS
         LSRA 
@@ -801,8 +801,8 @@ LOGO7   STA    TEMPA            ;SAVE DATA
         BCS    LOGO8
         ORB    #$F0             ;LEFT
         BRA    LOGO9
-LOGO8   ORB    #$F
-LOGO9   STB    ,X
+LOGO8:  ORB    #$F
+LOGO9:  STB    ,X
         LDA    TEMPA            ;GET DATA
         BNE    LOGO3            ;OTHER PIXEL
         DEC    TEMPB
@@ -811,22 +811,22 @@ LOGO9   STB    ,X
         LDA    #2
         LDX    #LOGO0
         JSR    SLEEPP
-LOGO10  STX    CUREND           ;SAVE END OF CURSER
+LOGO10: STX    CUREND           ;SAVE END OF CURSER
         LDA    #3               ;SLOW?
         CMPA   LGOFLG
         BNE    LOGO1S           ;NOPE
         LDA    #10              ;NOPE MAKE FAST
         STA    LGOFLG
         NEWP   ( PRES,AMTYPE )      ;CREATE THE NEXT ONE.
-LOGO1S  LDX    #LGOTAB
+LOGO1S: LDX    #LGOTAB
         STX    LGOPTR
         BRA    LOGO0            ;CONTINUE
 *
 *ELECTRONICS PRESENTS
 *
-PRES    
-NEWP   ( DEFEND,AMTYPE )    ;CREATE DEFEND.
-PRES1   LDX    #$3258
+PRES:
+        NEWP   ( DEFEND,AMTYPE )    ;CREATE DEFEND.
+PRES1:  LDX    #$3258
         LDU    #ELECV
         MLJSR  ( 2,WTEXTB )
         LDA    #5
@@ -835,9 +835,9 @@ PRES1   LDX    #$3258
 *
 *DEFENDER
 *
-DEFEND  
-NAPP   ( $30,DEFENS )       ;START APPEARS
-DEFENS  LDD    #DEFPIC          ;INITIALIZE DESCRIPTER POINTER
+DEFEND:
+        NAPP   ( $30,DEFENS )       ;START APPEARS
+DEFENS: LDD    #DEFPIC          ;INITIALIZE DESCRIPTER POINTER
         STD    DEFSPT
         LDD    #DEFBLK          ;INITIALIZE DATA POINTER
         STD    DEFDPT
@@ -848,7 +848,7 @@ DEFENS  LDD    #DEFPIC          ;INITIALIZE DESCRIPTER POINTER
         LDD    #DEFRAM          ;INITIALIZE OBJECT POINTER
         STD    DEFRPT
 *START LOOP
-DEF1    LDX    DEFRPT
+DEF1:   LDX    DEFRPT
         LDY    DEFSPT
         LDD    #$040C           ;WIDTH, HEIGHT
         STD    ,Y
@@ -871,34 +871,34 @@ DEF1    LDX    DEFRPT
         CMPY   #DEFPIC+4*15     ;DONE?
         BNE    DEF1
 *
-DEF2    
-NAPP   ( $2E,DEF33 )
-DEF33   LDX    #DEFDSC          ;MAKE WHOLE DEFENDER DESCRIPTER
+DEF2:
+        NAPP   ( $2E,DEF33 )
+DEF33:  LDX    #DEFDSC          ;MAKE WHOLE DEFENDER DESCRIPTER
         LDD    #$3C18
         STD    ,X
         LDD    #DEFBLK
         STD    2,X
         NEWP   ( DEF50,AMTYPE )     ;START WHOLE DEFENDER RESTORE
         NAPP   ( $28,DEF44 )
-DEF44   
-NEWP   ( CBOMB,AMTYPE )
+DEF44:
+        NEWP   ( CBOMB,AMTYPE )
 *
 *COPYRIGHT
 *
-COPYRT  LDU    CUREND           ;GET END OF "WILLIAMS" CURSER
+COPYRT: LDU    CUREND           ;GET END OF "WILLIAMS" CURSER
         LDY    #CPRTAB          ;TABLE START
         LDX    #$3BD0           ;TOP LEFT
-CPR1    LDD    ,Y++
+CPR1:   LDD    ,Y++
         STD    XTEMPS           ;SAVE DATA
         LDA    #1               ;BIT POINTER
-CPR2    CLRB 
+CPR2:   CLRB
         BITA   XTEMPS
         BEQ    CPR3
         LDB    #$10
-CPR3    BITA   XTEMPS+1
+CPR3:   BITA   XTEMPS+1
         BEQ    CPR4
         ORB    #1
-CPR4    STB    ,X+
+CPR4:   STB    ,X+
         ASLA 
         BNE    CPR2
         LEAX   $F8,X
@@ -914,21 +914,21 @@ CPR4    STB    ,X+
         LDX    #WCURS&$C35A    ;CONFUSION
         LDD    #WCURS&$3CA5    ;MORE CONFUSION
         STU    D,X              ;TRANSFER CURSER
-WILCK1  LDA    #1               ;SET POWER FLAG
+WILCK1: LDA    #1               ;SET POWER FLAG
         STA    PWRFLG
         NEWP   ( CREDS,AMTYPE )     ;TURN ON CREDITS
         LDA    #60              ;DELAY TIMER
         STA    STALT
-CPR55   TST    ICREDF           ;CHECK FOR INCREASE IN CREDITS
+CPR55:  TST    ICREDF           ;CHECK FOR INCREASE IN CREDITS
         LBNE   LEDRET           ;YES?, GIVE INSTRUCTIONS
         DEC    STALT            ;TIME OUT?
         BEQ    CPR56
         NAPP   ( 10,CPR55 )         ;NOPE, NOT YET
-CPR56   JMP    HALDIS           ;DISPLAY HALL OF FAME
+CPR56:  JMP    HALDIS           ;DISPLAY HALL OF FAME
 *
 *"DEFENDER" WHOLE WRITING ROUTINE
 *
-DEF50   LDY    #DEFDSC          ;DESCRIPTER
+DEF50:  LDY    #DEFDSC          ;DESCRIPTER
         LDD    #$3090           ;SCREEN ADDRESS
         JSR    CWRIT
         TST    RAMALS           ;CHECK ONE SIZE
@@ -937,17 +937,17 @@ DEF50   LDY    #DEFDSC          ;DESCRIPTER
         BNE    DEF51
         NEWP   ( WILLIR,AMTYPE )    ;APPEAR DONE, QUICK RSTORE LOGO
         JMP    SUCIDE
-DEF51   
-NAPP   ( 1,DEF50 )          ;SLEEP 1, REFRESH
+DEF51:
+        NAPP   ( 1,DEF50 )          ;SLEEP 1, REFRESH
 *
 *"DEFENDER" DATA EXPANDER
 *
-DEFNNN  LDX    #DEFBLK          ;INITIALIZE SERIAL POINTER
+DEFNNN: LDX    #DEFBLK          ;INITIALIZE SERIAL POINTER
         LDY    #DEFDAT          ;DATA TABLE START
         CLRA 
         STA    PIX              ;LEFT PIXEL FIRST
         STA    LEN              ;ZERO LENGTH ACCUMULATOR
-DEFX1   LDA    ,Y               ;GET LEFT DATA NIBBLE
+DEFX1:  LDA    ,Y               ;GET LEFT DATA NIBBLE
         LSRA 
         LSRA 
         LSRA 
@@ -959,7 +959,7 @@ DEFX1   LDA    ,Y               ;GET LEFT DATA NIBBLE
         CMPY   #DEFDEN          ;DONE?
         BNE    DEFX1
 *
-DEFX2   BITA   #$C              ;DIRECT OR EXTENDED
+DEFX2:  BITA   #$C              ;DIRECT OR EXTENDED
         BNE    DEFX3
 *EXTENDED
         ADDA   LEN              ;INCLUDE UPPER BITS
@@ -968,7 +968,7 @@ DEFX2   BITA   #$C              ;DIRECT OR EXTENDED
         STA    LEN              ;SAVE LENGTH
         RTS                     ;NEXT NIBBLE
 *DIRECT
-DEFX3   PSHS   A
+DEFX3:  PSHS   A
         ANDA   #3               ;EXTRACT LENGTH OF LINE
         ADDA   LEN              ;INCLUDE EXTENDED BITS
         STA    LEN
@@ -982,7 +982,7 @@ DEFX3   PSHS   A
         CMPX   #DEFBLK+24*60    ;CHECK FOR NEXT LINE
         BLO    DEFX4
         LEAX   1-24*60,X        ;NEXT LINE
-DEFX4   LDA    PIX              ;CHECK RIGHT OR LEFT PIXEL
+DEFX4:  LDA    PIX              ;CHECK RIGHT OR LEFT PIXEL
         BEQ    DEFX5            ;LEFT FIRST?
         LDA    ,X               ;RIGHT FIRST
         ANDA   #$F0             ;SAVE OLD LEFT
@@ -993,59 +993,59 @@ DEFX4   LDA    PIX              ;CHECK RIGHT OR LEFT PIXEL
         STA    ,X               ;SAVE NEW RIGHT PIXEL
         LDA    DCOLOR
         BRA    DEFX7
-DEFX5   COM    PIX
+DEFX5:  COM    PIX
         LDA    DCOLOR           ;MAIN LINE LOOP
-DEFX6   STA    ,X               ;SAVE NEW LEFT AND RIGHT
+DEFX6:  STA    ,X               ;SAVE NEW LEFT AND RIGHT
         DEC    LEN              ;COUNT DOWN LENGTH
         BMI    DEFX8            ;LINE DONE?
-DEFX7   LEAX   24,X
+DEFX7:  LEAX   24,X
         DEC    LEN              ;COUNT DOWN LENGTH
         BPL    DEFX6            ;LINE NOT DONE?
         CLR    PIX              ;LAST RIGHT
-DEFX8   CLR    LEN              ;ZERO LENGTH ACCUMULATOR
+DEFX8:  CLR    LEN              ;ZERO LENGTH ACCUMULATOR
         RTS  
 *
 *CREDITS
 *
-CREDS   LDB    CREDIT           ;GET CREDITS
+CREDS:  LDB    CREDIT           ;GET CREDITS
         BEQ    CREDS2           ;NO CREDITS?, NO DISPLAY
         CMPB   OCRED            ;CHECK IF COIN ADDED
         BLS    CREDS1
         STB    OCRED            ;YES?, UPDATE OLD CREDITS
         INC    ICREDF           ;SET INCREASE CREDIT FLAG
-CREDS1  LDU    #CREDV           ;MESSAGE VECTOR
+CREDS1: LDU    #CREDV           ;MESSAGE VECTOR
         LDX    #$28E5           ;SCREEN ADDRESS
         MLJSR  ( 2,WTEXTB )         ;WRITE TO SCREEN
         CLRA                    ;NO HIGH
         LDX    #$48E5           ;PLACE FOR NUMBERS
         MLJSR  ( 2,WNUMBB )         ;WRITE IT
-CREDS2  
-NAPP   ( 16,CREDS )         ;SLEEP 16
+CREDS2:
+        NAPP   ( 16,CREDS )         ;SLEEP 16
 *
 *WILLIAMS LOGO FAST RESTORE
 *
-WILLIR  LDA    #$FF             ;FAST RATE
+WILLIR: LDA    #$FF             ;FAST RATE
         STA    LGOFLG
         NAPP   ( 2,WILR1 )          ;SLEEP 2
-WILR1   LDA    #10              ;BACK TO OLD RATE
+WILR1:  LDA    #10              ;BACK TO OLD RATE
         STA    LGOFLG
         JMP    SUCIDE
 *
 *PLAYER SCORES
 *
-SCORES  LDA    PLRCNT           ;GET PLAYER COUNT
-SCORS1  BEQ    SCORS2           ;DONE?
+SCORES: LDA    PLRCNT           ;GET PLAYER COUNT
+SCORS1: BEQ    SCORS2           ;DONE?
         JSR    SCRTR0           ;DISPLAY SCORE
         DECA 
         BRA    SCORS1           ;NEXT
-SCORS2  RTS  
+SCORS2: RTS
 *
 *LOGO DATA
 *
 NULL    EQU    $FF              ;NUL BYTE
 HYPERC  EQU    $FE              ;HYPER TO NEW SCREEN ADDRESS
 QUIT    EQU    $FD              ;QUIT
-LGOTAB  FCB    HYPERC,$74,$40
+LGOTAB: FCB    HYPERC,$74,$40
         FCB    $11,$11,$85,$81,$81,$81,$88,$82
         FCB    $82,$22,$24,$22,$42,$24,$24,$24
         FCB    $44,$24,$44,$49,$44,$94,$41,$88
@@ -1098,7 +1098,7 @@ LGOTAB  FCB    HYPERC,$74,$40
 *
 *"DEFENDER" DATA
 *
-DEFDAT  FCB    $10,$D1,$BD,$29,$C2,$9C,$29,$CB
+DEFDAT: FCB    $10,$D1,$BD,$29,$C2,$9C,$29,$CB
         FCB    $EA,$C2,$8C,$29,$C2,$81,$0D,$10
         FCB    $C2,$8D,$29,$C2,$9C,$29,$CB,$EA
         FCB    $42,$94,$29,$42,$81,$0C,$3F,$29
@@ -1144,17 +1144,17 @@ DEFDAT  FCB    $10,$D1,$BD,$29,$C2,$9C,$29,$CB
         FCB    $6E,$34,$D1,$4E,$15,$CC,$36,$C3
         FCB    $5C,$14,$2D,$34,$C7,$1C,$14,$C2
         FCB    $51,$C2,$7D,$14,$F1,$4C
-DEFDEN  ;EQU    *
+DEFDEN: ;EQU    *
 *
 *"DEFENDER" COLOR TABLE
 *
-DCOLRS  FCB    $22              ;SHADOW
+DCOLRS: FCB    $22              ;SHADOW
         FCB    $CC              ;LETTERS
         FCB    0                ;BACKGROUND
 *
 *"COPYRIGHT[C][P] 1980" DATA
 *
-CPRTAB  FCB    $3E,$41,$41,$22,$00,$3E,$41,$41
+CPRTAB: FCB    $3E,$41,$41,$22,$00,$3E,$41,$41
         FCB    $3E,$00,$7F,$09,$09,$06,$00,$03
         FCB    $04,$78,$04,$03,$00,$7F,$09,$19
         FCB    $66,$00,$41,$7F,$41,$00,$3E,$41
@@ -1164,9 +1164,9 @@ CPRTAB  FCB    $3E,$41,$41,$22,$00,$3E,$41,$41
         FCB    $45,$22,$1C,$00,$00,$00,$42,$7F
         FCB    $40,$00,$26,$49,$49,$3E,$00,$36
         FCB    $49,$49,$36,$00,$3E,$41,$41,$3E
-CPREND  ;EQU    *
+CPREND: ;EQU    *
 
-TEXTAB  FDB    $4330
+TEXTAB: FDB    $4330
         FDB    $1C70
         FDB    $3C70
         FDB    $5F70
@@ -1184,28 +1184,28 @@ TENT    equ 8 * 2 ; EQU    *-TEXTAB
         FDB    SWRMPV
         FDB    SWARMV
 
-YS      ; EQU    *
-ENMYTB  FDB    $6000
+YS:     ; EQU    *
+ENMYTB: FDB    $6000
         FDB    $6000
         FDB    $6200
         FDB    $9800
         FDB    $9800
         FDB    $9A00
-OTABND  ; EQU    *
+OTABND: ; EQU    *
 OLEN    EQU    6 * 2 ; *-ENMYTB
-PICTS   FDB    LNDP1
+PICTS:  FDB    LNDP1
         FDB    SCZP1
         FDB    UFOP1
         FDB    TIEP1
         FDB    PRBP1
         FDB    SWPIC1
-XS      FDB    $0900
+XS:     FDB    $0900
         FDB    $1100
         FDB    $1980
         FDB    $0960
         FDB    $1160
         FDB    $19E0
-BLIPS   FDB    $4433
+BLIPS:  FDB    $4433
         FDB    $CC33
         FDB    $3333
         FDB    $8888
@@ -1214,10 +1214,10 @@ BLIPS   FDB    $4433
 *
 *SCANNER
 *OFF OLDE BOZOS+PLAYER
-SCNR    LDU    #0
+SCNR:   LDU    #0
         LDB    #8
         LDX    #SETAB
-SCNR0   STU    [,X]
+SCNR0:  STU    [,X]
         STU    [2,X]
         STU    [4,X]
         STU    [6,X]
@@ -1231,7 +1231,7 @@ SCNR0   STU    [,X]
         CLR    2,X
         STU    -$100,X
 *OUTPUT TERRAIN
-MT1     LDD    BGL              ;CALC SCANL
+MT1:    LDD    BGL              ;CALC SCANL
         SUBD   #$8000-(150*32)
         STD    XTEMP
         LSRA 
@@ -1245,7 +1245,7 @@ MT1     LDD    BGL              ;CALC SCANL
         BNE    MTX              ;NONE
         LDA    #SCANER>>8
         LDY    #STETAB          ;ERASE TABLE
-MTLP    LDX    #0
+MTLP:   LDX    #0
         STX    [,Y]             ;OFF OLD
         PULU   B,X
         STD    ,Y               ;SAVE NEW ADDR
@@ -1260,7 +1260,7 @@ MTLP    LDX    #0
         CMPA   #(SCANER>>8)+64
         BNE    MTLP
 *SCANNER BEZEL
-MTX     LDX    #SCANH+$4C01
+MTX:    LDX    #SCANH+$4C01
         LDD    #$9090
         STD    ,X
         STD    $1D,X
@@ -1294,9 +1294,9 @@ MTX     LDX    #SCANH+$4C01
         STA    -$FF,X
         RTS  
 *BLIP SCAN SUBROUTINE
-SCNR10  LDD    OX16,X           ;FIND OFFSET
+SCNR10: LDD    OX16,X           ;FIND OFFSET
         SUBD   XTEMP            ;SUBTRACT SCANNER LEFT
-SCNR2   LSRA                    ;SHIFT DOWN TO 6 BITS
+SCNR2:  LSRA                    ;SHIFT DOWN TO 6 BITS
         LSRA 
         LDB    OY16,X
         LSRB 
@@ -1306,13 +1306,13 @@ SCNR2   LSRA                    ;SHIFT DOWN TO 6 BITS
         STD    ,U
         LDD    OBJCOL,X         ;STORE BLIP
         STD    [,U++]
-SCNR3   LDX    ,X               ;DO THE REST
+SCNR3:  LDX    ,X               ;DO THE REST
         BNE    SCNR10
         RTS  
 *
 *MINI TERRAIN DATA TABLE
 *
-MTERR   FCB    $25,$70,$07,$26,$77,$00,$26,$07,$70,$24,$07,$70
+MTERR:  FCB    $25,$70,$07,$26,$77,$00,$26,$07,$70,$24,$07,$70
         FCB    $23,$07,$70,$23,$70,$07,$24,$07,$70,$25,$70,$07
         FCB    $26,$77,$00,$25,$07,$70,$24,$07,$70,$23,$07,$70
         FCB    $21,$07,$70,$22,$70,$07,$24,$77,$00,$24,$70,$07

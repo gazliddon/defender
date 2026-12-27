@@ -1,20 +1,15 @@
+;;; Write one byte at a physical ROM offset.
+macro poke(offset,value) {
+    org 0
+    put offset
+    fcb value
+}
 
-    macro write_rom(id,size) {
-		writebin "$(OUT_DIR)/defend.|id|"  ,defend_|id| ,|size|
-    }
-
-	;; Set a byte in physical memeory 
-	macro poke(a,b) {
-		org 0
-		put |a|
-		fcb |b|
-	}
-
-	macro section(a) {
-		org 0
-		put |a|
-	}
-
+;;; Select a physical ROM offset without changing the address labels.
+macro rom_offset(offset) {
+    org 0
+    put offset
+}
 
 struct player_data {
 	PSCOR    : dword,
@@ -40,8 +35,8 @@ struct smap {
 ;         ENDM 
 
 macro NAP(time,wakeup) {
-        LDA    #|time|              ;TIME
-        LDX    #|wakeup|              ;WAKEUP ADDR
+        LDA    #time              ;TIME
+        LDX    #wakeup              ;WAKEUP ADDR
         JMP    SLEEP
 }
 
@@ -60,7 +55,7 @@ macro NAP(time,wakeup) {
 ;         ENDM 
 macro SHL     (a,b,c) {
         JSR    GETSHL
-        FDB    |a|, |b|, |c|
+        FDB    a, b, c
         }
 
 ; KILP    MACRO  \1,\2
@@ -70,8 +65,8 @@ macro SHL     (a,b,c) {
 ;         ENDM 
 macro KILP (a,b) {
         JSR    KILPOS
-        FDB    |a|
-        FDB    |b|
+        FDB    a
+        FDB    b
         }
 
 ; KILO    MACRO  \1,\2
@@ -81,7 +76,7 @@ macro KILP (a,b) {
 ;         ENDM 
 macro KILO(a,b) {
         JSR    KILOS
-        FDB    |a|, |b|
+        FDB    a, b
         }
 
 ; *INIT OBJECT
@@ -92,7 +87,7 @@ macro KILO(a,b) {
 
 macro OBI(a,b,c) {
         JSR    OBINIT
-        FDB    |a|,|b|,|c|
+        FDB    a,b,c
 }
 
 ; CLRD    MACRO
@@ -130,8 +125,8 @@ macro 	DIE()  {
 ;         ENDM 
 
 macro NEWP(addr, type) {
-        LDX    #|addr|  ;ADDR
-        LDA    #|type|  ;TYPE
+        LDX    #addr  ;ADDR
+        LDA    #type  ;TYPE
         JSR    MKPROC
 }
 

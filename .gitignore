@@ -5,3 +5,5 @@ asm6809
 reference
 deps
 *.o
+
+/roms/

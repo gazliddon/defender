@@ -22,6 +22,10 @@ to play the game in an emulator such as
   * [Changes required for the source to assemble](#changes-required-for-the-source-to-assemble)
 
 <!-- vim-markdown-toc -->
+## Building with Gazm
+
+Run `gazm build` from the repository root to build both boards. See the [Gazm port](gasmsrc/README.md) for verification and layout details.
+
 ## Build Instructions
 
 ### Build Requirements

@@ -37,40 +37,40 @@ SWSND   EQU    $08              ;SOUND MADE FOR SWCLOSURE
         JMP    SOUND0
         JMP    RHSTDS_routine
 
-OUTB0   JMP    STBXBV           ;DIRECT
-INB0    JMP    LDBXBV           ;DIRECT
+OUTB0:  JMP    STBXBV           ;DIRECT
+INB0:   JMP    LDBXBV           ;DIRECT
 *
 * INDIRECT TO BLOCK 2 TEXT ROUTINES
 *
-VWTEXT  JSR    LJSRV            ;GO TO BLOCK 2
+VWTEXT: JSR    LJSRV            ;GO TO BLOCK 2
         FDB    TV1
         FCB    2
         RTS  
-VETEXT  JSR    LJSRV
+VETEXT: JSR    LJSRV
         FDB    TV2
         FCB    2
         RTS  
-VWNUMB  JSR    LJSRV
+VWNUMB: JSR    LJSRV
         FDB    TV5
         FCB    2
         RTS  
-VENUMB  JSR    LJSRV
+VENUMB: JSR    LJSRV
         FDB    TV6
         FCB    2
         RTS  
-VERAST  JSR    LJSRV
+VERAST: JSR    LJSRV
         FDB    TV9
         FCB    2
         RTS  
-VDISST  JSR    LJSRV
+VDISST: JSR    LJSRV
         FDB    TV10
         FCB    2
         RTS  
-VOPERS  JSR    LJSRV
+VOPERS: JSR    LJSRV
         FDB    TV11
         FCB    2
         RTS  
-VOPERI  JSR    LJSRV
+VOPERI: JSR    LJSRV
         FDB    TV12
         FCB    2
         RTS  
@@ -81,7 +81,7 @@ VOPERI  JSR    LJSRV
 *
 * INITIAL ROM OK, RAM OK
 *
-RORAOK  JSR    NEWTST
+RORAOK: JSR    NEWTST
         LDB    #$7A             ;GREEN LETTERS
         JSR    SETCOL           ;SET COLOR
         LDU    #VINITT          ;"INITIAL TESTS INDICATE "
@@ -97,7 +97,7 @@ RORAOK  JSR    NEWTST
 *
 * INTIIAL ROM OK, RAM BAD
 *
-ROOKRB  JSR    NEWTST
+ROOKRB: JSR    NEWTST
         LDB    #$57             ;RED LETTERS
         JSR    SETCOL           ;SET COLORS
         LDU    #VINITT          ;"INITIAL TESTS INDICATE "
@@ -110,7 +110,7 @@ ROOKRB  JSR    NEWTST
 *
 * INTITAL ROM BAD
 *
-ROMBAD  JSR    NEWTST
+ROMBAD: JSR    NEWTST
         LDB    #$57             ;RED LETTERS
         JSR    SETCOL           ;SET COLORS
         LDU    #VINITT          ;"INITIAL TESTS INDICATE "
@@ -128,8 +128,8 @@ ROMBAD  JSR    NEWTST
         LDX    #$38A0           ;SCREEN ADDRESS
         JSR    VWTEXT           ;WRITE TO SCREEN
 * 30 SECOND DELAY - CHECK ADVANCE SWITCH
-IDIS30  LDY    #3000            ;30 SECOND DELAY
-IDIS31  JSR    DELY10           ;DELAY 10 MILLISECONDS
+IDIS30: LDY    #3000            ;30 SECOND DELAY
+IDIS31: JSR    DELY10           ;DELAY 10 MILLISECONDS
         LDX    #$CC00           ;READ COIN DOOR SWITCHES
         JSR    INB0
         BITB   #2               ;CHECK FOR ADVANCE
@@ -137,13 +137,13 @@ IDIS31  JSR    DELY10           ;DELAY 10 MILLISECONDS
         LSRB                    ;CHECK AUTO/MANUAL SWITCH
         BCS    IDIS33           ;AUTO?, BACK TO MAIN PROGRAM
         BRA    CROM0            ;MANUAL?, JUMP TO DIAGNOSTICS
-IDIS32  LEAY   -1,Y             ;COUNT DOWN TIME
+IDIS32: LEAY   -1,Y             ;COUNT DOWN TIME
         BNE    IDIS31
-IDIS33  RTS                     ;BACK TO MAIN PROGRAM
+IDIS33: RTS                     ;BACK TO MAIN PROGRAM
 *
 * POWER UP SUBROUTINE
 *
-PWRUP   ANDCC  #$EF             ;REMOVE CONTINUOUS TEST IF GET BACK HERE
+PWRUP:  ANDCC  #$EF             ;REMOVE CONTINUOUS TEST IF GET BACK HERE
         LDX    #CMOSCK          ;GO READ CHECK BYTE
         JSR    RCBV
         CMPB   #$5A             ;OK
@@ -154,7 +154,7 @@ PWRUP   ANDCC  #$EF             ;REMOVE CONTINUOUS TEST IF GET BACK HERE
         BNE    PWRUP4           ;YES?, WHICH FUNCTION?
         RTS                     ;NO?, DONE
 *SPECIAL FUNCTION
-PWRUP4  CLRB                    ;CLEAR SPECIAL FUNCTION FLAG
+PWRUP4: CLRB                    ;CLEAR SPECIAL FUNCTION FLAG
         JSR    OUTB0
         LDX    #DIPSW           ;GET FUNCTION NUMBER
         JSR    RCBV
@@ -163,24 +163,24 @@ PWRUP4  CLRB                    ;CLEAR SPECIAL FUNCTION FLAG
         JSR    WCAV
         CMPB   #$15             ;AUTO CYCLE?
         BNE    PWRUP2           ;NO
-AUTOCY  ANDCC  #$7F             ;CLEAR AUTO CYCLE FLAG
+AUTOCY: ANDCC  #$7F             ;CLEAR AUTO CYCLE FLAG
         BRA    CROM0            ;GO DO ROM TEST
-PWRUP2  CMPB   #$25             ;RESET HIGH SCORE TABLES?
+PWRUP2: CMPB   #$25             ;RESET HIGH SCORE TABLES?
         BNE    PWRUP3           ;NO
         JMP    RHSTD            ;RESET THEM
-PWRUP3  CMPB   #$35             ;CLEAR AUDITS?
+PWRUP3: CMPB   #$35             ;CLEAR AUDITS?
         BNE    PWRUP1           ;NO
         JMP    CLRAUD           ;CLEAR THEM
-PWRUP1  CMPB   #$45             ;DEFAULT?
+PWRUP1: CMPB   #$45             ;DEFAULT?
         BEQ    PWRUP0           ;YES, DO IT
         RTS  
-PWRUP0  LEAS   2,S              ;REMOVE THIS CALL
+PWRUP0: LEAS   2,S              ;REMOVE THIS CALL
         JSR    CMINIT           ;INIT CMOS
         JMP    AUDITG           ;GO TO AUDIT SECTION
 *
 * COMPREHENSIVE ROM TEST
 *
-CROM0   ORCC   #$10             ;SET COMPREHENSIVE FLAG
+CROM0:  ORCC   #$10             ;SET COMPREHENSIVE FLAG
         JSR    NEWTST
         JSR    ROMOV
         PSHS   U                ;SAVE A BIT
@@ -203,7 +203,7 @@ CROM0   ORCC   #$10             ;SET COMPREHENSIVE FLAG
         JSR    VOPERI
         LDD    #$4266           ;SET CURSER
         STD    CURSR2
-CROM1   LDX    CURSR2           ;GET CURSER
+CROM1:  LDX    CURSR2           ;GET CURSER
         LEAX   10,X             ;ADVANCE IT
         STX    CURSR2           ;SAVE CURSER
         LDU    #VWROM           ;"ROM "
@@ -216,7 +216,7 @@ CROM1   LDX    CURSR2           ;GET CURSER
         LSRB 
         BCS    CROM2            ;ERROR IN FIRST HALF
         LEAU   1,U              ;FORGET ABOUT OTHER HALF
-CROM2   INCB 
+CROM2:  INCB
         STB    TEMP1A           ;SAVE ROM NUMBER
         JSR    CONVTB           ;CONVERT FROM HEX TO BCD
         LDX    CURSER           ;STEAL CURSER FROM TEXT
@@ -237,7 +237,7 @@ CROM2   INCB
         JSR    VOPERI
         BRA    CROM20           ;WAIT FOR ADVANCE THEN RAM TEST
 * ROMS OK
-CROM10  TFR    CC,B             ;CHECK AUTO CYCLE NOT FLAG <===========TEMPORORY
+CROM10: TFR    CC,B             ;CHECK AUTO CYCLE NOT FLAG <===========TEMPORORY
         TSTB 
         BPL    CRAM0A           ;CLEAR?, NEXT TEST            <===========
         LDB    #$7A             ;GREEN LETTERS
@@ -249,11 +249,11 @@ CROM10  TFR    CC,B             ;CHECK AUTO CYCLE NOT FLAG <===========TEMPORORY
         JSR    VOPERI
         LDB    #8               ;FLASH LED 1 TWICE
         JSR    FLASHL
-CROM20  JSR    NEXTST
+CROM20: JSR    NEXTST
 *
 * COMPREHENSIVE RAM TEST
 *
-CRAM0   JSR    NEWTST
+CRAM0:  JSR    NEWTST
         CLRB                    ;TURN OFF LEDS
         JSR    LEDS
         JSR    WHITE            ;WHITE LETTERS
@@ -264,14 +264,14 @@ CRAM0   JSR    NEWTST
         JSR    VOPERI
         LDY    #5000            ;DELAY 5 SECONDS
         JSR    DELAY
-CRAM0A  JSR    DELY10           ;WAIT 10 MILLISECONDS
+CRAM0A: JSR    DELY10           ;WAIT 10 MILLISECONDS
         TST    ASCNTR           ;CHECK FOR ADV W AUTO
         LBNE   CMOS0            ;YES, NEXT TEST
         TST    ASBUFF           ;IS ADVANCE SWITCH DEFINATELY OPEN
         BNE    CRAM0A           ;NO, KEEP WAITING
         LDX    #$C000           ;SET INTERESTING SCREEN COLORS
         LDB    #$C0
-CRAM1   JSR    OUTB0
+CRAM1:  JSR    OUTB0
         LDA    #$B5
         MUL  
         EXG    A,B
@@ -282,7 +282,7 @@ CRAM1   JSR    OUTB0
         LDY    #$000A           ;INITIALIZE TEST COUNTER
         JMP    RAM2V            ;BEGIN TEST
 * RAM FAILURE
-CRAM10  TFR    Y,D              ;GET ERROR
+CRAM10: TFR    Y,D              ;GET ERROR
         EORB   ,-X
         EORA   ,-X
         STD    TEMP2C           ;SAVE ERROR
@@ -304,13 +304,13 @@ CRAM10  TFR    Y,D              ;GET ERROR
         TSTA 
         BNE    CRAM11
         TFR    B,A
-CRAM11  CLRB                    ;FIND BIT NUMBER
-CRAM12  INCB 
+CRAM11: CLRB                    ;FIND BIT NUMBER
+CRAM12: INCB
         LSRA 
         BCC    CRAM12
         STB    TEMP1A           ;SAVE BAD BIT NUMBER
         LDD    TEMP2D           ;GET BAD BLOCK NUMBER IN A
-CRAM13  SUBA   #3
+CRAM13: SUBA   #3
         BCC    CRAM13
         ADDA   #4
         STA    TEMP1B           ;SAVE BAD BLOCK NUMBER
@@ -331,7 +331,7 @@ CRAM13  SUBA   #3
         BNE    CMOS0            ;AUTO, SKIP TO CMOS RAM TEST
         LDA    TEMP1B           ;GET BAD BLOCK NUMBER
         LDB    #$10             ;DISPLAY BAD BLOCK ON LEDS
-CRAM14  LSRB 
+CRAM14: LSRB
         DECA 
         BNE    CRAM14
         JSR    LEDS
@@ -344,7 +344,7 @@ CRAM14  LSRB
         JSR    VOPERI
         BRA    CRAM30           ;WAIT FOR ADVSW
 * RAM TEST ABORTED
-CRAM20  JSR    ZEROCL           ;ZERO COLORS
+CRAM20: JSR    ZEROCL           ;ZERO COLORS
         JSR    SCRCLV
         JSR    INITDP           ;RE-INTIIALIZE DIRECT PAGE VARIABLES
         JSR    WATCHD           ;RESET WATCHDOG
@@ -359,11 +359,11 @@ CRAM20  JSR    ZEROCL           ;ZERO COLORS
         JSR    VOPERI
         LDB    #4               ;FLASH LED 2 TWICE
         JSR    FLASHL
-CRAM30  JSR    NEXTST
+CRAM30: JSR    NEXTST
 *
 * CMOS RAM TEST
 *
-CMOS0   JSR    NEWTST
+CMOS0:  JSR    NEWTST
         TFR    DP,A             ;GET CONTENTS OF CMOS RAM INTO GOOD BLOCK
         CMPA   #$A2             ;DOES GOOD BLOCK EXITS?
         BNE    CMOS10           ;YES?, CONTINUE
@@ -379,12 +379,12 @@ CMOS0   JSR    NEWTST
         JSR    VOPERI
         JMP    CMOS30           ;WAIT FOR SWITCH THEN COLOR RAM
 *
-CMOS10  ADDA   #3               ;SAVE CMOS $300 ABOVE DIRECT PAGE
+CMOS10: ADDA   #3               ;SAVE CMOS $300 ABOVE DIRECT PAGE
         CLRB 
         STD    TEMP2C           ;SAVE ADDRESS
         LDU    TEMP2C           ;INTO U REGISTER
         LDX    #CMOS            ;CMOS STARTING ADDRESS
-CMOS11  JSR    INB0
+CMOS11: JSR    INB0
         STB    ,U+
         LEAX   1,X
         CMPX   #CMOS+$100
@@ -393,16 +393,16 @@ CMOS11  JSR    INB0
         STB    TEMP1A
 * TEST LOOP
         CLRA                    ;ZERO TEST COUNTER
-CMOS12  LDX    #CMOS            ;INITIALIZE CMOS POINTER
+CMOS12: LDX    #CMOS            ;INITIALIZE CMOS POINTER
         LDB    TEMP1A           ;GET START OF PATTERN
-CMOS13  JSR    OUTB0
+CMOS13: JSR    OUTB0
         LEAX   1,X
         INCB 
         CMPB   TEMP1A           ;CHECK IF DONE
         BNE    CMOS13
         LDX    #CMOS
         INCA 
-CMOS14  JSR    INB0
+CMOS14: JSR    INB0
         STB    TEMP1B
         LEAX   1,X
         JSR    INB0
@@ -418,9 +418,9 @@ CMOS14  JSR    INB0
         DEC    TEMP1A           ;NEXT PATTERN
         BNE    CMOS12
 * RECOVER CMOS
-CMOS15  LDU    TEMP2C           ;INTO U REGISTER
+CMOS15: LDU    TEMP2C           ;INTO U REGISTER
         LDX    #CMOS            ;CMOS STARTING ADDRESS
-CMOS16  LDB    ,U+              ;TRANSFER DATA
+CMOS16: LDB    ,U+              ;TRANSFER DATA
         JSR    OUTB0
         LEAX   1,X
         CMPX   #CMOS+$100       ;AT END?
@@ -443,7 +443,7 @@ CMOS16  LDB    ,U+              ;TRANSFER DATA
         JSR    VOPERI
         BRA    CMOS30           ;WAIT FOR SWITCH THEN COLOR RAM TEST
 * CMOS RAM OK
-CMOS20  LDB    #$7A             ;GREEN LETTERS
+CMOS20: LDB    #$7A             ;GREEN LETTERS
         JSR    SETCOL           ;SET COLOR
         LDU    #VCMSOK          ;"CMOS RAM OK "
         LDX    #$3880
@@ -452,11 +452,11 @@ CMOS20  LDB    #$7A             ;GREEN LETTERS
         JSR    VOPERI
         LDB    #2               ;FLASH LED 3 TWICE
         JSR    FLASHL
-CMOS30  JSR    NEXTST
+CMOS30: JSR    NEXTST
 *
 * COLOR RAM TEST
 *
-COLRAM  JSR    NEWTST
+COLRAM: JSR    NEWTST
         LDB    #1               ;LIGHT LED #4
         JSR    LEDS
         JSR    WHITE            ;WHITE LETTERS
@@ -469,11 +469,11 @@ COLRAM  JSR    NEWTST
         JSR    DELAY
         JSR    RAMBAR           ;DO COLOR RAM BARS!!!
         LDY    #2000            ;DELAY 2 SECONDS EACH COLOR
-COLRM0  LDU    #COLRMT          ;GET START OF COLOR RAM TEST TABLE
+COLRM0: LDU    #COLRMT          ;GET START OF COLOR RAM TEST TABLE
 * COLOR LOOP
-COLRM1  LDB    ,U+
+COLRM1: LDB    ,U+
         LDX    #$C000           ;SET ALL COLORS
-COLRM2  JSR    OUTB0
+COLRM2: JSR    OUTB0
         LEAX   1,X
         CMPX   #$C010
         BNE    COLRM2
@@ -485,7 +485,7 @@ COLRM2  JSR    OUTB0
 *
 * AUDIO TEST
 *
-SOUND0  JSR    NEWTST
+SOUND0: JSR    NEWTST
         CLRB                    ;TURN OFF LEDS
         STB    TEMP2C           ;INIT TOP HALF OF NUMBER!!
         STB    TEMP2C+1         ;AND BOTTOM
@@ -497,9 +497,9 @@ SOUND0  JSR    NEWTST
         LDY    #IAUDTS          ;GIVE INSTRUCTIONS
         JSR    VOPERI
         LDY    #1               ;NO DELAY ON FIRST SOUND
-SOUND1  LDU    #SKIPSN          ;GET START OF SKIP SOUND TABLE
+SOUND1: LDU    #SKIPSN          ;GET START OF SKIP SOUND TABLE
         CLRA                    ;INITIALIZE SOUND COUNTER
-SOUND2  LDX    #$CC00           ;READ COIN DOOR SWITCHES
+SOUND2: LDX    #$CC00           ;READ COIN DOOR SWITCHES
         JSR    INB0
         BITB   #1               ;CHECK AUTO/MANUAL BIT
         BNE    SOUND3           ;AUTO?, BRANCH AHEAD
@@ -507,15 +507,15 @@ SOUND2  LDX    #$CC00           ;READ COIN DOOR SWITCHES
         BNE    SOUND6           ;YES, PLAY SOUND
         JSR    DELY10           ;PAUSE 10 MILLISECONDS
         BRA    SOUND2           ;KEEP WAITING
-SOUND3  JSR    DELAY            ;DELAY BETWEEN SOUND IN AUTO
-SOUND4  INCA                    ;ADVANCE SOUND NUMBER
+SOUND3: JSR    DELAY            ;DELAY BETWEEN SOUND IN AUTO
+SOUND4: INCA                    ;ADVANCE SOUND NUMBER
         CMPA   ,U               ;SKIP THIS SOUND?
         BNE    SOUND5           ;NO?, PLAY IT
         LEAU   1,U              ;ADVANCE SKIP SOUND TABLE POINTER
         BRA    SOUND4           ;TRY NEXT SOUND
-SOUND5  STA    TEMP1A           ;SAVE SOUND NUMBER
+SOUND5: STA    TEMP1A           ;SAVE SOUND NUMBER
         EORA   #$3F
-SOUND6  LDB    #KILSND          ;TURN OFF SOUND
+SOUND6: LDB    #KILSND          ;TURN OFF SOUND
         JSR    PLAYB
         TST    ASCNTR           ;CHECK FOR ADVANCE WITH AUTO
         BNE    SWITST           ;NEXT TEST
@@ -542,7 +542,7 @@ SOUND6  LDB    #KILSND          ;TURN OFF SOUND
 * SWITCH TEST
 *
 
-SWITST  JSR    NEWTST
+SWITST: JSR    NEWTST
         JSR    WHITE            ;WHITE LETTERS
         LDU    #VSWTTS          ;"SWITCH TEST "
         LDX    #$3820
@@ -555,7 +555,7 @@ SWITST  JSR    NEWTST
         ADDB   #38              ;INITIALIZE TABLE
         TFR    D,X
         LDA    #$FF             ;MINUS BYTE INDICATES SPACE AVAILABLE
-SWIT1   STA    ,-X
+SWIT1:  STA    ,-X
         CMPX   TEMP2C
         BNE    SWIT1
         CLR    LSCC00           ;ZERO LAST PIA READS
@@ -564,24 +564,24 @@ SWIT1   STA    ,-X
         CLR    LCC042
         CLR    LCC062
 * TEST LOOP
-SWIT2   LDA    #1               ;INTIALIZE CONTROL PANEL NUMBER
+SWIT2:  LDA    #1               ;INTIALIZE CONTROL PANEL NUMBER
         STA    TEMP1C
         LDX    #$CC00           ;GET FIRST PIA ADDRESS
         LDU    TEMP2C           ;GET START OF LAST PIA READS
         LEAU   LSCC00-DISTBL,U
         CLRA                    ;INITIALIZE SWITCH NUMBER COUNTER
-SWIT3   JSR    INB0
+SWIT3:  JSR    INB0
         CMPX   #$CC06           ;COCTAIL PIA?
         BNE    SWIT3A           ;NO?, SKIP MASK
         ANDB   #$7F             ;MASK COCTAIL BIT
-SWIT3A  CMPA   #$18             ;PLAYER 2 CONTROL PANEL
+SWIT3A: CMPA   #$18             ;PLAYER 2 CONTROL PANEL
         BNE    SWIT3B           ;NO?, SKIP MASK
         ANDB   #$CF             ;MASK ONE AND TWO PLAYER STARTS
-SWIT3B  STB    TEMP1A           ;SAVE DATA
+SWIT3B: STB    TEMP1A           ;SAVE DATA
         EORB   ,U+              ;COMPARE WITH LAST PIA READS
         BNE    SWIT5            ;CHANGED?, BRANCH TO SWITCH STATE CHANGE
         ADDA   #8               ;ADVANCE SWITCH NUMBER COUNTER 8 SWITCHES
-SWIT4   LEAX   2,X              ;ADVANCE PIA ADDRESS
+SWIT4:  LEAX   2,X              ;ADVANCE PIA ADDRESS
         CMPX   #$CC02           ;CHECK IF SOUND PIA
         BEQ    SWIT4            ;YES?, SKIP IT
         CMPX   #$CC08           ;CHECK IF LAST PIA
@@ -598,7 +598,7 @@ SWIT4   LEAX   2,X              ;ADVANCE PIA ADDRESS
         LEAX   -3,X             ;SET TO PIA $CC04
         INC    TEMP1C           ;CONTROL PANEL NUMBER 2
         BRA    SWIT3            ;SCAN CONTROL PANEL 2
-SWIT4A  LDB    #$3C             ;ENABLE CONTROL PANEL 1
+SWIT4A: LDB    #$3C             ;ENABLE CONTROL PANEL 1
         LDX    #$CC07
         JSR    OUTB0
         JSR    WATCHD           ;RESET WATCHDOG
@@ -606,20 +606,20 @@ SWIT4A  LDB    #$3C             ;ENABLE CONTROL PANEL 1
         BEQ    SWIT2            ;NO?, REPEAT TEST
         BRA    MONTRT           ;NEXT TEST
 * SWITCH STATE CHANGE
-SWIT5   STB    TEMP1B           ;SAVE CHANGE
+SWIT5:  STB    TEMP1B           ;SAVE CHANGE
         LDB    #1               ;INITIALIZE BIT TEST POINTER
-SWIT6   BITB   TEMP1B           ;CHECK FOR CHANGED BIT
+SWIT6:  BITB   TEMP1B           ;CHECK FOR CHANGED BIT
         BNE    SWIT7            ;YES?, NEXT STEP
         INCA                    ;ADVANCE SWITCH NUMBER COUNTER
         ASLB                    ;MOVE BIT TEST POINTER
         BRA    SWIT6            ;CONTINUE TEST
-SWIT7   LDX    TEMP2C           ;GET START OF SWITCH SCREEN TABLE
+SWIT7:  LDX    TEMP2C           ;GET START OF SWITCH SCREEN TABLE
         BITB   TEMP1A           ;CHECK NEW STATE OF SWITCH
         BNE    SWIT9            ;CLOSED?, BRANCH TO SWITCH CLOSED
 * SWITCH OPENED
         EORB   ,-U              ;CHANGE STATE ON LAST PIA READS
         STB    ,U
-SWIT8   CMPA   ,X+              ;FIND SWITCH ON SWITCH SCREEN TABLE
+SWIT8:  CMPA   ,X+              ;FIND SWITCH ON SWITCH SCREEN TABLE
         BNE    SWIT8
         COM    ,-X              ;KILL IT(MINUS)
         BSR    SWIT11           ;GET SCREEN POSITION
@@ -627,11 +627,11 @@ SWIT8   CMPA   ,X+              ;FIND SWITCH ON SWITCH SCREEN TABLE
         JSR    BLKCLV
         BRA    SWIT4A           ;NEXT SCAN
 * SWITCH CLOSED
-SWIT9   EORB   ,-U              ;CHANGE STATE OF LAST PIA READS
+SWIT9:  EORB   ,-U              ;CHANGE STATE OF LAST PIA READS
         STB    ,U
         LDB    #SWSND           ;PLAY SOUND
         JSR    PLAYB
-SWIT10  TST    ,X+              ;FIND AVAILABLE SPOT ON SCREEN TABLE
+SWIT10: TST    ,X+              ;FIND AVAILABLE SPOT ON SCREEN TABLE
         BPL    SWIT10
         STA    ,-X              ;STORE SWITCH NUMBER AT SPOT
         PSHS   A                ;SAVE SWITCH NUMBER
@@ -653,11 +653,11 @@ SWIT10  TST    ,X+              ;FIND AVAILABLE SPOT ON SCREEN TABLE
         JSR    VWNUMB           ;WRITE TO SCREEN
         BRA    SWIT4A           ;NEXT SCAN
 * CHANGE SCREEN
-SWIT11  LDU    #VSW0            ;GET FIRST SWITCH NAME VECTOR ADDRESS
+SWIT11: LDU    #VSW0            ;GET FIRST SWITCH NAME VECTOR ADDRESS
         CMPA   #24              ;CHECK IF ON CONTROL PANEL 2
         BLO    SWT11A           ;NO?, WRITE IT
         SUBA   #16              ;SAME NAMES AS PANEL 1 SWITCHES
-SWT11A  ASLA                    ;MULTIPLY SWITCH NUMBER BY 2
+SWT11A: ASLA                    ;MULTIPLY SWITCH NUMBER BY 2
         LEAU   A,U              ;OFFSET ADDRESS TO CHANGED SWITCH NAME
         TFR    X,D              ;GET SCREEN TABLE POINTER
         SUBD   TEMP2C           ;GET DISTANCE FROM TOP
@@ -669,7 +669,7 @@ SWT11A  ASLA                    ;MULTIPLY SWITCH NUMBER BY 2
 *
 * MONITOR TEST PATTERNS
 *
-MONTRT  JSR    NEWTST
+MONTRT: JSR    NEWTST
         JSR    WHITE            ;WHITE LETTERS
         LDU    #VMONTS          ;"MONITOR TEST PATTERNS "
         LDX    #$2880
@@ -677,21 +677,21 @@ MONTRT  JSR    NEWTST
         LDY    #IMONTS          ;GIVE INSTRUCTIONS
         JSR    VOPERI
         LDX    #$CC00           ;COIN DOOR SWITCH PIA
-MONT0   LDU    #PATTBL          ;INITIALIZE PATTERN VECTOR POINTER
-MONT1   JSR    INB0
+MONT0:  LDU    #PATTBL          ;INITIALIZE PATTERN VECTOR POINTER
+MONT1:  JSR    INB0
         BITB   #1               ;CHECK FOR MANUAL
         BEQ    MONT2            ;YES?, WAIT FOR ADVANCE SWITCH, NEXT PATTERN
         LDY    #5000            ;DELAY 5 SECONDS
-MONT4   JSR    DELAY
+MONT4:  JSR    DELAY
         TST    ASCNTR           ;CHECK FOR ADV W AUTO
         LBNE   AUDITG           ;YES?, NEXT TEST
         JSR    INB0
         BITB   #1               ;CHECK FOR AUTO UP
         BNE    MONT3            ;YES?, DISPLAY NEXT PATTERN
-MONT2   JSR    ADVSW            ;WAIT FOR ADVANCE SWITCH
+MONT2:  JSR    ADVSW            ;WAIT FOR ADVANCE SWITCH
         TST    ASCNTR           ;CHECK FOR ADV W AUTO
         LBNE   AUDITG           ;YES?, NEXT TEST
-MONT3   PSHS   U,Y,X            ;SAVE REGISTERS
+MONT3:  PSHS   U,Y,X            ;SAVE REGISTERS
         JSR    [,U]             ;DISPLAY PATTERN
         PULS   X,Y,U            ;RECOVER REGISTERS
         LEAU   2,U              ;ADVANCE PATTERN VECTOR POINTER
@@ -712,7 +712,7 @@ MONT3   PSHS   U,Y,X            ;SAVE REGISTERS
 *  RAM3 = GREEN - 38
 *  RAM4 = RED - 07
 *
-CROSS   JSR    WATCHD           ;RESET DOGGY
+CROSS:  JSR    WATCHD           ;RESET DOGGY
         JSR    SCRCLV           ;CLEAR SCREEN
         JSR    ZEROCL           ;SET ALL TO BLACK
         LDX    #$C001           ;SET COLOR 1
@@ -730,8 +730,8 @@ CROSS   JSR    WATCHD           ;RESET DOGGY
         JSR    WATCHD           ;GET THE DOGGY
         LDY    #WVERT           ;MOVE WHITE VERTICALS
         LDD    #$0101
-CROSS4  LDX    0,Y              ;GET START PTR
-CROSS5  STD    ,X++             ;MOVE IN WHITE
+CROSS4: LDX    0,Y              ;GET START PTR
+CROSS5: STD    ,X++             ;MOVE IN WHITE
         CMPX   2,Y              ;CK IF LINE DONE
         BNE    CROSS5           ;NO, KEEP GOING
         LEAY   4,Y              ;INCR Y BY 4
@@ -740,9 +740,9 @@ CROSS5  STD    ,X++             ;MOVE IN WHITE
         JSR    WATCHD           ;GET THE DOGGY
         LDA    #$11             ;MOVE WHITE HORIZ
         LDY    #WHORZ
-CROSS2  LDX    0,Y              ;GET START PTR
+CROSS2: LDX    0,Y              ;GET START PTR
         STX    TEMP2E
-CROSS3  STA    0,X              ;MOVE IN WHITE
+CROSS3: STA    0,X              ;MOVE IN WHITE
         INC    TEMP2E            ;UPDATE PTR
         LDX    TEMP2E
         CMPX   2,Y              ;CK IF DONE
@@ -752,10 +752,10 @@ CROSS3  STA    0,X              ;MOVE IN WHITE
         BNE    CROSS2           ;NO, DO NEXT LINE
         JSR    WATCHD           ;GET THE DOGGY
         LDY    #HORIZ           ;MOVE IN COLOR HORIZ.
-CROSS6  LDX    0,Y              ;GET START PTR
+CROSS6: LDX    0,Y              ;GET START PTR
         STX    TEMP2E
         LDA    4,Y              ;GET COLOR
-CROSS7  STA    0,X              ;MOVE IN COLOR
+CROSS7: STA    0,X              ;MOVE IN COLOR
         INC    TEMP2E
         LDX    TEMP2E
         CMPX   2,Y              ;CK IF LINE DONE
@@ -765,9 +765,9 @@ CROSS7  STA    0,X              ;MOVE IN COLOR
         BNE    CROSS6           ;NO, DO NEXT LINE
         JSR    WATCHD           ;GET THE DOGGY
         LDY    #VERT            ;MOVE IN COLOR VERTICAL
-CROSS8  LDX    0,Y              ;GET START PTR
+CROSS8: LDX    0,Y              ;GET START PTR
         LDA    4,Y              ;GET COLOR
-CROSS9  STA    ,X+              ;MOVE IN COLOR
+CROSS9: STA    ,X+              ;MOVE IN COLOR
         CMPX   2,Y              ;CK IF LINE DONE
         BNE    CROSS9           ;NO, KEEP GOING
         LEAY   5,Y              ;INCR Y BY 5
@@ -779,14 +779,14 @@ CROSS9  STA    ,X+              ;MOVE IN COLOR
         LDA    #$20
         STA    $967E
         LDX    #$4E0A
-CROSSA  LDA    0,X
+CROSSA: LDA    0,X
         ANDA   #$F0
         ORA    #$02
         STA    ,X+
         CMPX   #$4E6D
         BNE    CROSSA
         LDX    #$4E90
-CROSSB  LDA    0,X
+CROSSB: LDA    0,X
         ANDA   #$F0
         ORA    #$02
         STA    ,X+
@@ -795,7 +795,7 @@ CROSSB  LDA    0,X
         JSR    WATCHD           ;GET THE DOGGY
         LDX    #$0E18
         STX    TEMP2E            ;MOVE IN DOTS
-CROSSC  LDX    TEMP2E
+CROSSC: LDX    TEMP2E
         LDA    0,X              ;OR IN DOT
         ANDA   #$F0
         ORA    #$01
@@ -805,7 +805,7 @@ CROSSC  LDX    TEMP2E
         BCS    CROSSD
         STB    TEMP2E+1
         BRA    CROSSC
-CROSSD  LDB    #$18
+CROSSD: LDB    #$18
         STB    TEMP2E+1          ;RE-INIT VERT. PTR
         LDB    TEMP2E
         ADDB   #$10             ;UPDATE HORIZ PTR
@@ -816,7 +816,7 @@ CROSSD  LDB    #$18
 *
 * CROSS HATCH DATA
 *
-WHORZ   FDB    $0707
+WHORZ:  FDB    $0707
         FDB    $9707
         FDB    $0729
         FDB    $9729
@@ -832,8 +832,8 @@ WHORZ   FDB    $0707
         FDB    $97D3
         FDB    $07F5
         FDB    $97F5
-WHORZX  ;EQU    *
-WVERT   FDB    $0607
+WHORZX: ;EQU    *
+WVERT:  FDB    $0607
         FDB    $06F5
         FDB    $1607
         FDB    $16F5
@@ -853,8 +853,8 @@ WVERT   FDB    $0607
         FDB    $86F5
         FDB    $9607
         FDB    $96F5
-WVERTX  ;EQU    *
-HORIZ   FDB    $4805
+WVERTX: ;EQU    *
+HORIZ:  FDB    $4805
         FDB    $5505
         FCB    $44
         FDB    $4806
@@ -890,8 +890,8 @@ HORIZ   FDB    $4805
         FDB    $577E
         FDB    $967E
         FCB    $22
-HORIZX  ;EQU    *
-VERT    FDB    $056F
+HORIZX: ;EQU    *
+VERT:   FDB    $056F
         FDB    $058E
         FCB    $04
         FDB    $066F
@@ -903,28 +903,28 @@ VERT    FDB    $056F
         FDB    $976F
         FDB    $978E
         FCB    $34
-VERTX   ;EQU    *
+VERTX:  ;EQU    *
 * RED FIELD
-RFIELD  JSR    SCRCLV           ;CLEAR SCREEN
+RFIELD: JSR    SCRCLV           ;CLEAR SCREEN
         LDB    #$5              ;COLOR RED
-RFIEL   LDX    #$C000
+RFIEL:  LDX    #$C000
         BSR    RFIEL1           ;INDIRECT
         LDX    #$C00C           ;HIDE WATCHDOG
-RFIEL1  JMP    OUTB0
+RFIEL1: JMP    OUTB0
 * GREEN FIELD
-GFIELD  LDB    #$28             ;COLOR GREEN
+GFIELD: LDB    #$28             ;COLOR GREEN
         BRA    RFIEL            ;DO IN IT THE RED ROUTINE
 * BLUE FIELD
-BFIELD  LDB    #$80             ;COLOR BLUE
+BFIELD: LDB    #$80             ;COLOR BLUE
         BRA    RFIEL            ;DO IT IN THE RED PROGRAM
 * COLOR BAR
-COLBAR  LDY    #CBARCL          ;SET COLORS
+COLBAR: LDY    #CBARCL          ;SET COLORS
         JSR    SCOLOR
         JMP    COLORB           ;DRAW COLOR BARS
 *
 * SET COLOR AT LETCOL TO "B"
 *
-WHITE   LDB    #$A5             ;WHITE LETTERS
-SETCOL  LDX    #LETCOL          ;POINT TO IT
+WHITE:  LDB    #$A5             ;WHITE LETTERS
+SETCOL: LDX    #LETCOL          ;POINT TO IT
         JMP    OUTB0            ;MAKE IT THAT COLOR
         ; PAGE 

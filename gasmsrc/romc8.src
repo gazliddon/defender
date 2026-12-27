@@ -2,7 +2,7 @@
 *
 * AUDIT / GAME ADJUSTS
 *
-AUDITG  JSR    WATCHD           ;RESET DOGGY
+AUDITG: JSR    WATCHD           ;RESET DOGGY
         JSR    NEWTST           ;CLEAR SCREEN
         BSR    WHITE            ;SET LETTERS
         LDU    #VINS15          ;"WILLIAMS DEFENDER"
@@ -32,13 +32,13 @@ AUDITG  JSR    WATCHD           ;RESET DOGGY
         TFR    A,B
         DECB                    ;DO ONLY 31
         LEAX   ,S               ;GET DESTIN
-CLRBU   STA    ,X+
+CLRBU:  STA    ,X+
         DECB 
         BNE    CLRBU
         LDA    #$2F             ;SLASH
         STA    ,X+
         LEAX   ,S               ;POINT TO START
-AUDIT0  JSR    DELY10           ;REFRESH WATCHDOG SLOWLY
+AUDIT0: JSR    DELY10           ;REFRESH WATCHDOG SLOWLY
         LDX    #$CC00           ;SEE IF ADVANCE PRESSED
         JSR    INB0
         BITB   #2               ;CHECK FOR ADVANCE
@@ -51,15 +51,15 @@ AUDIT0  JSR    DELY10           ;REFRESH WATCHDOG SLOWLY
         LDB    #27              ;WRAP AROUND
         STB    TEMP1C           ;SAVE IT+FALL THRU
         BRA    AUDIT2
-AUDT1A  INC    TEMP1C           ;YES, GO TO NEXT FUNCTION
+AUDT1A: INC    TEMP1C           ;YES, GO TO NEXT FUNCTION
         INC    TEMP1B           ;DISPLAY NEW FUNCTION TOO
         LDA    #28              ;AT MAX?
         CMPA   TEMP1C
         BNE    AUDIT2           ;NO, GET NEXT ONE
         LEAS   32,S             ;REMOVE BUFFER FROM STACK
-AUDC1   JSR    WATCHD           ;RESET WATCHDOG HERE
+AUDC1:  JSR    WATCHD           ;RESET WATCHDOG HERE
         JMP    VAMEOV           ;RETURN TO CALLER!!
-AUDIT2  JSR    ALTER            ;SEE IF ANY CHANGES!
+AUDIT2: JSR    ALTER            ;SEE IF ANY CHANGES!
         TST    TEMP1B           ;WAS A CHANGE MADE?
         BEQ    AUDIT0           ;NO, DON'T CHANGE DISPLAY
         LDB    TEMP1C           ;GET FUNCTION #
@@ -73,7 +73,7 @@ AUDIT2  JSR    ALTER            ;SEE IF ANY CHANGES!
         BHI    AUDIT4           ;USE MODE 1
         JSR    COININ           ;TRANSFER THESE
         BRA    AUDIT3           ;SKIP DOWN
-AUDIT4  LDX    #COINSL          ;POINT TO SELECT
+AUDIT4: LDX    #COINSL          ;POINT TO SELECT
         PSHS   X                ;SAVE FOR LATER
         LDB    #$01             ;GET COIN MODE 1
         JSR    WCBV
@@ -81,20 +81,20 @@ AUDIT4  LDX    #COINSL          ;POINT TO SELECT
         CLRB                    ;NOW SET SELECT TO 0
         PULS   X                ;AT SELECT
         JSR    WCBV
-AUDIT3  BSR    DISAUD           ;GO SHOW UPDATES
-AUDT3A  LDA    TEMP1A
+AUDIT3: BSR    DISAUD           ;GO SHOW UPDATES
+AUDT3A: LDA    TEMP1A
         CMPA   #6               ;CHECK IF ALREADY SCANNING
         BEQ    AUDT3D           ;CONTINUE SCANNING
         TSTA                    ;CHECK IF SECOND DELAY
         BNE    AUDT3B           ;START SCANNING
         LDA    #100             ;FIRST DELAY MAKE NEXT DELAY LONG
         BRA    AUDT3C
-AUDT3B  LDA    #6               ;SCANNING RATE
-AUDT3C  STA    TEMP1A           ;SAVE RATE
+AUDT3B: LDA    #6               ;SCANNING RATE
+AUDT3C: STA    TEMP1A           ;SAVE RATE
 * DELAY
         INCA 
         LDB    #$FF             ;INITIALIZE DEBOUNCE SHIFT REGISTER
-AUDT3D  JSR    DELY10           ;10 MILLISECOND DELAY
+AUDT3D: JSR    DELY10           ;10 MILLISECOND DELAY
         DECA                    ;COUNT
         BEQ    AUDT3G           ;DONE?
         LDX    #$CC00           ;CHECK FOR STOP CHANGES
@@ -104,17 +104,17 @@ AUDT3D  JSR    DELY10           ;10 MILLISECOND DELAY
         BNE    AUDT3E
         ANDCC  #$FE
         BRA    AUDT3F
-AUDT3E  ORCC   #1
-AUDT3F  PULS   B                ;GET SHIFT REGISTER
+AUDT3E: ORCC   #1
+AUDT3F: PULS   B                ;GET SHIFT REGISTER
         RORB                    ;SHIFT
         BNE    AUDT3D           ;NOT DEFINITELY OPEN?, CONTINUE DELAY
         CLR    TEMP1A           ;DEFINITELY OPEN - ZERO SCAN DELAY TIME
-AUDT3G  CLR    TEMP1B           ;WE DID IT, DON'T REPEAT TILL NEXT CHANGE
+AUDT3G: CLR    TEMP1B           ;WE DID IT, DON'T REPEAT TILL NEXT CHANGE
         JMP    AUDIT0           ;STAY IN LOOP FOR A WHILE
 *
 * DISPLAY AUDIT HERE
 *
-DISAUD  LEAY   2,S              ;POINT TO START FOR ERASE
+DISAUD: LEAY   2,S              ;POINT TO START FOR ERASE
         LDX    #$1080           ;POINT TO SCREEN START
         JSR    VERAST           ;ERASE A STACK FULL
         JSR    CLRBUF           ;MAKE IT NULL
@@ -133,13 +133,13 @@ DISAUD  LEAY   2,S              ;POINT TO START FOR ERASE
         LDY    0,X              ;GET SOURCE POINTER
         LDU    2,X              ;GET CHAR/ADDRESS CHARACTERIZER
         LEAX   14,S             ;RESET TO VALID AREA
-DISAU3  LDA    ,Y+              ;GET SOURCE
+DISAU3: LDA    ,Y+              ;GET SOURCE
         CMPA   #$2F             ;SLASH?
         BEQ    DISAU2           ;YES, DONE
         STA    ,X+              ;SAVE IN DESTINATION
         BRA    DISAU3           ;LOOP
 * NOW PUT UP SOME DIGITS
-DISAU2  TFR    U,D              ;MOVE TO A/B PAIR
+DISAU2: TFR    U,D              ;MOVE TO A/B PAIR
         LEAU   2,S              ;POINT TO START
         LDX    #CMOS            ;POINT TO START
         ABX                     ;ADD TO GET CORRECT START ADDRESS
@@ -149,35 +149,35 @@ DISAU2  TFR    U,D              ;MOVE TO A/B PAIR
         INCB                    ;WORK IN HUMAN NUMBERS
         CMPB   #7               ;4 DIGITS TO DISPLAY?
         BHI    DISAU4           ;NO
-DISAU9  PULS   D                ;GET OUR BCD BACK IN B
-DISAU7  TFR    B,A              ;MOVE FOR ASCII
+DISAU9: PULS   D                ;GET OUR BCD BACK IN B
+DISAU7: TFR    B,A              ;MOVE FOR ASCII
         JSR    ASCII            ;MAKE IT INTO 2 DIGITS
         STD    7,U              ;SAVE 1ST SET
         JSR    RCAV             ;GET 2ND SET
-DISAU6  JSR    ASCII            ;MAKE THEM INTO A PAIR TOO
+DISAU6: JSR    ASCII            ;MAKE THEM INTO A PAIR TOO
         STD    9,U              ;SAVE THEM TOO
         BRA    DISAUE           ;GO TO THE END NOW
-DISAU4  CMPB   #8               ;6 WITH DUMMY 0?
+DISAU4: CMPB   #8               ;6 WITH DUMMY 0?
         BNE    DISAU8           ;NO, HANDLE AS 2 DIGIT
 * FUNCTION 10 REQUIRES DUMMY 0
         LDD    #$3030           ;PUT IN DUMMY 0
         STD    9,U              ;PUT IN LSD
         LEAU   -2,U             ;BACK UP TWO PLACES
         BRA    DISAU9           ;SHOW THEM ABOVE
-DISAU8  PULS   D                ;JUST 2
+DISAU8: PULS   D                ;JUST 2
         TFR    B,A              ;MOVE IT FOR ASCII
         BRA    DISAU6           ;GO PUT DOWN 2ND SET
 * NOW DISPLAY THE ENTIRE BUFFER
-DISAUE  LDX    #$1080           ;POINT TO CENTER SCREEN
+DISAUE: LDX    #$1080           ;POINT TO CENTER SCREEN
         LEAY   2,S              ;GET THE START
         JMP    VDISST           ;GO PLAY IT OUT!!
 *
 * MAKE BINARY IN A INTO BCD IN A
 *
-BINBCD  PSHS   B                ;NEED B
+BINBCD: PSHS   B                ;NEED B
         TFR    A,B              ;FOR COUNTER
         LDA    #$99             ;START-1
-BINBC1  ADDA   #$01             ;MAKE IT BCD
+BINBC1: ADDA   #$01             ;MAKE IT BCD
         DAA                     ;HUMANIZE
         DECB                    ;COUNT OFF
         BPL    BINBC1           ;LOOP TILL DONE
@@ -185,7 +185,7 @@ BINBC1  ADDA   #$01             ;MAKE IT BCD
 *
 * MAKE DOUBLE ASCII FROM BCD IN A
 *
-ASCII   TFR    A,B              ;SAVE IN B
+ASCII:  TFR    A,B              ;SAVE IN B
         ANDA   #$F0             ;LEAVE ONLY MSD
         LSRA 
         LSRA 
@@ -198,11 +198,11 @@ ASCII   TFR    A,B              ;SAVE IN B
 *
 * SET BUFFER TO SPACE CODES AND EOW CODE
 *
-CLRBUF  LDA    #$20             ;32 TO INIT
+CLRBUF: LDA    #$20             ;32 TO INIT
         TFR    A,B              ;AND ITS THE SPACE CODE TOO
         DECB                    ;LEAVE LAST ONE OUT
         LEAX   4,S              ;GET TO BUFFER START(2DEEP IN STACK)
-CLRBU1  STA    ,X+              ;INIT IT
+CLRBU1: STA    ,X+              ;INIT IT
         DECB                    ;DONE
         BNE    CLRBU1           ;NO, LOOP
         LDA    #$2F             ;SLASH CODE
@@ -215,7 +215,7 @@ CLRBU1  STA    ,X+              ;INIT IT
 *
 * ADD 1 TO BCD NUMBER IN CMOS AT X
 *
-BMPNUP  CMPX   #REPLAY          ;SPECIAL CASE?
+BMPNUP: CMPX   #REPLAY          ;SPECIAL CASE?
         BNE    BMP1             ;NO
         JSR    RCDV             ;GET MS,LS
         LEAX   -4,X             ;DEFEAT AUTO INC
@@ -225,22 +225,22 @@ BMPNUP  CMPX   #REPLAY          ;SPECIAL CASE?
         BCC    BMP2             ;NO CARRY
         EXG    A,B              ;RESTORE TO ORIG
         ADDA   #$01             ;BUMP BY 1
-BMP7    DAA                     ;STAY BCD
+BMP7:   DAA                     ;STAY BCD
         EXG    A,B              ;DOUBLE EXCHANGE
-BMP2    EXG    A,B              ;RESTORE TO ORIG
-BMP3    INC    TEMP1B           ;SHOW CHANGE MADE
-BMP6    JMP    WCDV             ;PUT IT BACK
+BMP2:   EXG    A,B              ;RESTORE TO ORIG
+BMP3:   INC    TEMP1B           ;SHOW CHANGE MADE
+BMP6:   JMP    WCDV             ;PUT IT BACK
 * ORDINARY CASE
-BMP1    JSR    RCAV             ;GET A BCD NUMBER
+BMP1:   JSR    RCAV             ;GET A BCD NUMBER
         ADDA   #$01             ;ADD 1 TO IT
-BMP0    DAA                     ;HUMANIZE
-BMP4    LEAX   -2,X             ;DEFEAT AUTO INC
+BMP0:   DAA                     ;HUMANIZE
+BMP4:   LEAX   -2,X             ;DEFEAT AUTO INC
         INC    TEMP1B           ;SET FLAG SINCE CHANGE
         JMP    WCAV             ;RETURN IT TO ITS PLACE
 *
 * SUBTRACT 1 FROM BCD NUMBER IN CMOS AT X
 *
-BMPNDN  CMPX   #REPLAY          ;SPECIAL CASE?
+BMPNDN: CMPX   #REPLAY          ;SPECIAL CASE?
         BNE    BMP5             ;NO
         JSR    RCDV             ;GET 2 DIGITS
         LEAX   -4,X             ;REMOVE OFFSET
@@ -250,18 +250,18 @@ BMPNDN  CMPX   #REPLAY          ;SPECIAL CASE?
         EXG    A,B              ;UNDERFLOW
         ADCA   #$99             ;SUBTRACT UNDERFLOW
         BRA    BMP7             ;FINISH ABOVE
-BMP5    JSR    RCAV             ;GET A BCD NUMBER
+BMP5:   JSR    RCAV             ;GET A BCD NUMBER
         ADDA   #$99             ;SUBTRACT 1 FROM IT
         BRA    BMP0             ;FINISH ABOVE
 *
 * ALTER - CHANGE CMOS VALUE IF SW MADE AND ALTERABLE
 *
-ALTER   LDB    TEMP1C           ;GET FUNCTION #
+ALTER:  LDB    TEMP1C           ;GET FUNCTION #
         INCB                    ;NORMALIZE
         CMPB   #7               ;UNCHANGEABLE?
         BHI    ALTER1           ;YES
-ALTERX  RTS                     ;FOR NOW ON FUNNY CASE
-ALTER1  CMPB   #9               ;1ST 2 DIGIT ADJUST??
+ALTERX: RTS                     ;FOR NOW ON FUNNY CASE
+ALTER1: CMPB   #9               ;1ST 2 DIGIT ADJUST??
         BLS    ALTER2           ;YES, ALLOWED
         CMPB   #16              ;COINAGE MODE?
         BHI    ALTER2           ;NO, OK TO DO IT
@@ -272,7 +272,7 @@ ALTER1  CMPB   #9               ;1ST 2 DIGIT ADJUST??
         JSR    RCAV             ;GET IT
         TSTA                    ;SET FLAGS
         BNE    ALTERX           ;NOT AT ZERO, NO CHANGE ALLOWED
-ALTER2  DECB                    ;REMOVE OFFSET
+ALTER2: DECB                    ;REMOVE OFFSET
         ASLB 
         ASLB                    ;SHIFT X4 FOR ADDRESS
         LDX    #MSGAUD          ;POINT TO AUDIT MESSAGES
@@ -283,18 +283,18 @@ ALTER2  DECB                    ;REMOVE OFFSET
 *
 * CHECK USING THE HIGH SCORE RESET
 *
-HYSCRE  PSHS   X                ;SAVE CMOS
-HYSCR1  JSR    DELY10           ;REFRESH WATCHDOG SLOWLY
+HYSCRE: PSHS   X                ;SAVE CMOS
+HYSCR1: JSR    DELY10           ;REFRESH WATCHDOG SLOWLY
         LDX    #$CC00           ;POINT TO PIA
         JSR    INB0
         BITB   #$02             ;ADV?
         BEQ    HYSCR2           ;NO
         PULS   X,PC             ;GO BACK
-HYSCR2  BITB   #$08             ;HSRESET?
+HYSCR2: BITB   #$08             ;HSRESET?
         BNE    HYSCR4           ;YES, DO IT
         CLR    TEMP1A           ;RESET SCAN TIME
         BRA    HYSCR1           ;LOOP
-HYSCR4  PULS   X                ;GET CMOS ADDRESS
+HYSCR4: PULS   X                ;GET CMOS ADDRESS
         CMPX   #DIPSW           ;CHECK IF DIP SWITCH FUNCTION
         BNE    HYSCR3           ;NO
         PSHS   B,X              ;SAVE REGISTERS
@@ -302,64 +302,64 @@ HYSCR4  PULS   X                ;GET CMOS ADDRESS
         LDB    #1
         JSR    OUTB0
         PULS   B,X              ;RESTORE REGISTERS
-HYSCR3  LSRB                    ;UP/DOWN
+HYSCR3: LSRB                    ;UP/DOWN
         LBCS   BMPNUP           ;UP
         JMP    BMPNDN           ;DOWN
 *
 * TABLES/SUBROUTINES
 *
 * COLOR RAM TEST TABLE
-COLRMT  FCB    $02,$03,$04,$10,$18,$20,$40,$80
+COLRMT: FCB    $02,$03,$04,$10,$18,$20,$40,$80
 * COLOR RAM TEST DATA TABLE
-COLRMD  FCB    $00,$FF,$11,$EE,$22,$DD,$33,$CC
+COLRMD: FCB    $00,$FF,$11,$EE,$22,$DD,$33,$CC
         FCB    $44,$BB,$55,$AA,$66,$99,$77,$88
 * SKIP SOUND TABLE
-SKIPSN  FCB    $13,$1B,$1C
+SKIPSN: FCB    $13,$1B,$1C
         FCB    0                ;ZERO-END OF TABLE
 * MONITOR TEST PATTERN VECTOR TABLE
-PATTBL  FDB    CROSS,RFIELD,GFIELD,BFIELD,COLBAR
+PATTBL: FDB    CROSS,RFIELD,GFIELD,BFIELD,COLBAR
 * COLOR BARS
-CBARCL  FCB    $05,$05,$28,$28,$80,$80,$00,$00
+CBARCL: FCB    $05,$05,$28,$28,$80,$80,$00,$00
         FCB    $AD,$AD,$2D,$2D,$A8,$A8,$85,$85
 * WAIT FOR ADVANCE SWITCH TO BE PRESSED AGAIN
-ADVSW   LDX    #$CC00           ;READ COIN DOOR SWITCHES
+ADVSW:  LDX    #$CC00           ;READ COIN DOOR SWITCHES
         LDY    #100             ;DELAY 100 MS
-ADVSW1  JSR    DELAY
+ADVSW1: JSR    DELAY
         JSR    INB0
         BITB   #2               ;CHECK ADVANCE SWITCH
         BNE    ADVSW1           ;STILL CLOSED
-ADVSW2  JSR    DELAY
+ADVSW2: JSR    DELAY
         JSR    INB0
         BITB   #2               ;CHECK ADVANCE SWITCH
         BEQ    ADVSW2           ;STILL OPEN
         RTS                     ;CLOSED AGAIN-RETURN
 * NEW TEST
-NEWTST  JSR    SCRCLV           ;CLEAR SCREEN
+NEWTST: JSR    SCRCLV           ;CLEAR SCREEN
         BSR    WATCHD           ;RESET WATCHDOG
         JSR    ZEROCL           ;CLEAR ALL COLORS
         DEC    ASCNTR           ;DECREMENT SWITCH COUNTER
         BPL    NEWTS1
         CLR    ASCNTR
-NEWTS1  RTS  
+NEWTS1: RTS
 * NEXT TEST WAIT FOR SWITCH WITH AUTO
-NEXTST  LDY    #1               ;MINIMUM DELAY
-NEXTS1  BSR    DELAY
+NEXTST: LDY    #1               ;MINIMUM DELAY
+NEXTS1: BSR    DELAY
         TST    ASCNTR           ;CHECK FOR ADVANCE WITH AUTO
         BEQ    NEXTS1
         RTS  
 * TIME DELAX ROUTINE   Y REGISTER IN MS
-DELAY   PSHS   Y,A,CC
-DELAY2  BSR    WATCHD           ;RESET WATCHDOG
+DELAY:  PSHS   Y,A,CC
+DELAY2: BSR    WATCHD           ;RESET WATCHDOG
         TST    ASCNTR           ;CHECK FOR ABORT DELAY
         BNE    DELAY4
         LDA    #$B2
-DELAY3  DECA 
+DELAY3: DECA
         BNE    DELAY3
         LEAY   -1,Y
         BNE    DELAY2
-DELAY4  PULS   CC,A,Y,PC        ;RETURN-ALL REGISTERS SAVED
+DELAY4: PULS   CC,A,Y,PC        ;RETURN-ALL REGISTERS SAVED
 * DELAY 10 MILLISECONDS ALWAYS
-DELY10  PSHS   Y,B
+DELY10: PSHS   Y,B
         LDB    ASCNTR           ;GET ADV W AUTO COUNTER
         CLR    ASCNTR           ;CLEAR IT
         LDY    #10              ;DELAY 10 MILLISECONDS
@@ -368,7 +368,7 @@ DELY10  PSHS   Y,B
         STB    ASCNTR           ;SAVE ADV W AUTO COUNTER
         PULS   B,Y,PC
 * RESET WATCHDOG - CHECK FOR ADVANCE SWITCH WITH AUTO
-WATCHD  PSHS   X,B,CC
+WATCHD: PSHS   X,B,CC
         LDB    #$38             ;RESET WATCHDOG
         LDX    #$C3FC
         JSR    OUTB0
@@ -378,38 +378,38 @@ WATCHD  PSHS   X,B,CC
         ANDB   #3
         BEQ    WATCH1           ;SHIFT ONTO BUFFER
         ANDCC  #$FE
-WATCH1  LDB    ASBUFF
+WATCH1: LDB    ASBUFF
         RORB 
         STB    ASBUFF
         BNE    WATCH2           ;CHECK BUFFER
         STB    ASLAST           ;DEFINITELY OPEN, UPDATE LAST POSITION
-WATCH2  COMB                    ;CHECK IF DEFINITELY CLOSED
+WATCH2: COMB                    ;CHECK IF DEFINITELY CLOSED
         BNE    WATCH3           ;NO?, QUIT
         LDB    ASLAST           ;CHECK LAST POSITION
         BNE    WATCH3           ;STILL CLOSED, QUIT
         COMB                    ;NEW CLOSURE
         STB    ASLAST           ;UPDATE LAST POSITION
         INC    ASCNTR           ;INCREMENT ADV. W AUTO COUNTER
-WATCH3  PULS   CC,B,X,PC        ;RESTORE REGISTERS, RETURN
+WATCH3: PULS   CC,B,X,PC        ;RESTORE REGISTERS, RETURN
 * ZERO COLORS
 * SET COLORS       Y POINTS TO TABLE
-SCOLOR  PSHS   Y,X,B
+SCOLOR: PSHS   Y,X,B
         LDX    #$C000
-SCOLR1  LDB    ,Y+
+SCOLR1: LDB    ,Y+
         JSR    OUTB0
         LEAX   1,X
         CMPX   #$C010
         BNE    SCOLR1
         PULS   B,X,Y,PC
 * LED DISPLAY  DATA IN ACCUMULATOR B
-LEDS    PSHS   X,B
+LEDS:   PSHS   X,B
         LSRB 
         RORB 
         RORB 
         RORB 
         BPL    LED1
         INCB 
-LED1    RORB 
+LED1:   RORB
         RORB 
         LDX    #$CC00
         JSR    OUTB0
@@ -421,10 +421,10 @@ LED1    RORB
         JSR    OUTB0
         PULS   B,X,PC           ;RESTORE B, RETURN
 * FLASH LEDS TWICE RIGHT NIBBLE OF ACCUMULATOR B
-FLASHL  PSHS   Y,D
+FLASHL: PSHS   Y,D
         LDA    #2               ;FLASH LEDS TWICE
         LDY    #500             ;1/2 SECOND DELAY
-FLASH1  JSR    LEDS             ;LEDS ON
+FLASH1: JSR    LEDS             ;LEDS ON
         JSR    DELAY
         CLRB 
         JSR    LEDS             ;LEDS OFF
@@ -434,7 +434,7 @@ FLASH1  JSR    LEDS             ;LEDS ON
         BNE    FLASH1
         PULS   D,Y
 * INITIALIZE DIRECT PAGE VARIABLES
-INITDP  PSHS   D
+INITDP: PSHS   D
         CLR    MESPT            ;INITIALIZE MESSAGE POINTER
         CLR    ASCNTR           ;ZERO ADV W AUTO SWITCH COUNTER
         LDA    #1
@@ -445,17 +445,17 @@ INITDP  PSHS   D
         STD    NUMBER
         PULS   D,PC
 * ZERO COLORS
-ZCOLRS  ;EQU    *
-ZEROCL  PSHS   X,B
+ZCOLRS: ;EQU    *
+ZEROCL: PSHS   X,B
         CLRB 
         LDX    #$C000
-ZEROC1  JSR    OUTB0
+ZEROC1: JSR    OUTB0
         LEAX   1,X
         CMPX   #$C010
         BNE    ZEROC1
         PULS   B,X,PC
 * PLAY SOUND IN B
-PLAYB   PSHS   X,B
+PLAYB:  PSHS   X,B
         COMB 
         ANDB   #$3F             ;MASK BITS 6 AND 7
         LDX    #$CC02
@@ -466,65 +466,65 @@ PLAYB   PSHS   X,B
         JSR    DELY10           ;WAIT 10 MILLISECONDS
         PULS   B,X,PC
 * CONVERT B FROM HEX TO DECIMAL
-CONVTB  PSHS   A
+CONVTB: PSHS   A
         TFR    B,A
         ANDA   #$0F
         ADDA   #0
         DAA  
         ANDB   #$F0
-CONVR1  BEQ    CONVR2
+CONVR1: BEQ    CONVR2
         ADDA   #$16
         DAA  
         SUBB   #$10
         BRA    CONVR1
-CONVR2  TFR    A,B
+CONVR2: TFR    A,B
         PULS   A,PC
 * COLOR BARS     - USED TEMP2A
-COLORB  PSHS   X,D
+COLORB: PSHS   X,D
         LDD    #0               ;INITIALIZE SECTION COUNTER
         LDX    #0               ;INITIALIZE SCREEN POINTER
-COLOR1  STX    TEMP2A           ;SAVE END OF BAR
+COLOR1: STX    TEMP2A           ;SAVE END OF BAR
         LEAX   $F00,X           ;GET START OF BAR
-COLOR2  STD    ,--X             ;STORE COLOR TO SCREEN
+COLOR2: STD    ,--X             ;STORE COLOR TO SCREEN
         CMPX   TEMP2A           ;CHECK IF BAR FINISHED
         BNE    COLOR2
         LEAX   $900,X
         TSTA                    ;CHECK FOR FIRST BAR
         BNE    COLOR3
         LDX    #$F00            ;WIDEN IT
-COLOR3  JSR    WATCHD           ;RESET WATCHDOG
+COLOR3: JSR    WATCHD           ;RESET WATCHDOG
         TST    ASCNTR           ;CHECK FOR ADV W AUTO
         BNE    COLOR4           ;YES?, ABORT
         ADDD   #$1111           ;NEXT COLOR
         BCC    COLOR1           ;NOT DONE, NEXT BAR
-COLOR4  PULS   D,X,PC           ;RETURN
+COLOR4: PULS   D,X,PC           ;RETURN
 *
 * COLOR RAM BARS
 *
-RAMBAR  JSR    ZCOLRS           ;SET TO BLACK
+RAMBAR: JSR    ZCOLRS           ;SET TO BLACK
         LDX    #$0000
         LDY    #COLRMD          ;POINT TO DATA
-RAMBA1  STX    TEMP2A           ;SAVE END OF BAR
+RAMBA1: STX    TEMP2A           ;SAVE END OF BAR
         LEAX   $F00,X           ;GET START OF BAR
         LDA    ,Y+              ;GET COLOR DATA
         TFR    A,B              ;FOR D
-RAMBA2  STD    ,--X             ;STORE COLOR DATA
+RAMBA2: STD    ,--X             ;STORE COLOR DATA
         CMPX   TEMP2A           ;BAR FINISHED?
         BNE    RAMBA2
         LEAX   $900,X
         TSTA                    ;1ST BAR?
         BNE    RAMBA3           ;NO
         LDX    #$F00            ;WIDEN IT
-RAMBA3  JSR    WATCHD           ;RESET DOG
+RAMBA3: JSR    WATCHD           ;RESET DOG
         TST    ASCNTR           ;ADV W AUTO?
         BNE    RAMBA4           ;YES, ABORT
         CMPY   #COLRMD+16       ;DONE ALL BARS?
         BNE    RAMBA1           ;NO, LOOP
-RAMBA4  RTS                     ;GO BACK
+RAMBA4: RTS                     ;GO BACK
 *
 * COIN SELECT SUBROUTINE HERE
 *
-COININ  LDX    #COINSL          ;POINT TO SELECT MODE
+COININ: LDX    #COINSL          ;POINT TO SELECT MODE
         JSR    WCBV             ;WRITE IT
         ASLB                    ;X2
         PSHS   B                ;FOR LATER
@@ -538,8 +538,8 @@ COININ  LDX    #COINSL          ;POINT TO SELECT MODE
 *
 * CMOS MOVE: DESTINATION=Y, SOURCE=X, COUNT=B
 *
-CMOSMV  PSHS   A                ;NEED A
-CMMV1   LDA    ,X+              ;GET SOURCE
+CMOSMV: PSHS   A                ;NEED A
+CMMV1:  LDA    ,X+              ;GET SOURCE
         EXG    X,Y              ;SWAP
         JSR    WCAV             ;WRITE IT
         EXG    X,Y              ;SWAP BACK
@@ -549,19 +549,19 @@ CMMV1   LDA    ,X+              ;GET SOURCE
 *
 * CLEAR CMOS: CRASHES A,B,X
 *
-CLRAUD  LDB    #$0E             ;28 TOTAL BYTES
+CLRAUD: LDB    #$0E             ;28 TOTAL BYTES
         BRA    CMSCLR
-CLRALL  CLRB                    ;DO 128
-CMSCLR  LDX    #CMOS            ;POINT TO START
-STOR0X  CLRA                    ;DO IT SO STORRA IS GEN PURPOSE
-STORRA  JSR    WCAV             ;WRITE INDIRECT
+CLRALL: CLRB                    ;DO 128
+CMSCLR: LDX    #CMOS            ;POINT TO START
+STOR0X: CLRA                    ;DO IT SO STORRA IS GEN PURPOSE
+STORRA: JSR    WCAV             ;WRITE INDIRECT
         DECB                    ;DONE?
         BNE    STORRA           ;NO, LOOP
         RTS                     ;BYE
 *
 * INIT CMOS: SAVES STATE
 *
-CMINIT  PSHS   X,Y,D            ;SAVE STATE
+CMINIT: PSHS   X,Y,D            ;SAVE STATE
         BSR    CLRALL           ;CLEAR FIRST
         LDX    #DEFALT          ;POINT TO ROM
         LDY    #CMSDEF          ;POINT TO DESTINATION
@@ -571,11 +571,11 @@ CMINIT  PSHS   X,Y,D            ;SAVE STATE
 *
 * AUDIT: COUNT=A, COUNTER=B (1-7)
 *
-AUD1    PSHS   D,X              ;SAVE STATE
+AUD1:   PSHS   D,X              ;SAVE STATE
         LDA    #$01             ;BUMP BY COUNT OF 1
         BRA    AUD2
-AUD     PSHS   D,X              ;SAVE STATE
-AUD2    ANDB   #$07             ;LIMIT TO 0-7
+AUD:    PSHS   D,X              ;SAVE STATE
+AUD2:   ANDB   #$07             ;LIMIT TO 0-7
         BEQ    AUDX             ;AND EXIT ON 0(INVALID COUNTER)
         ASLB                    ;MAKE INTO 4X
         ASLB 
@@ -593,31 +593,31 @@ AUD2    ANDB   #$07             ;LIMIT TO 0-7
         DAA                     ;HUMANIZE
         LEAX   -4,X             ;DEFEAT AUTO INC
         JSR    WCDV             ;SAVE MS/LS
-AUDX    PULS   D,X,PC           ;CLEAN UP
+AUDX:   PULS   D,X,PC           ;CLEAN UP
 *
 * ACRED: ADDS A CREDITS TO TOTAL CREDITS; 99 MAX
 *
-ACRED   PSHS   A,X              ;SAVE
+ACRED:  PSHS   A,X              ;SAVE
         ADDA   CREDIT           ;GET PRESENT
         DAA                     ;HUMANIZE
         BCC    ACRD0            ;NO OVERFLOW
         LDA    #$99             ;YES, STAY AT 99
-ACRD0   STA    CREDIT           ;SAVE NEW COUNT
+ACRD0:  STA    CREDIT           ;SAVE NEW COUNT
         LDX    #CREDST          ;BACKUP CREDITS
         JSR    WCAV
         PULS   X,A,PC           ;GO BACK CLEAN
 *
 * COIN SLOT ROUTINES
 *
-COINR   PSHS   D,X              ;SAVE STATE
+COINR:  PSHS   D,X              ;SAVE STATE
         LDB    #$03             ;3RD TOTALS(RIGHT COIN)
         BRA    COIN             ;HANDLE BELOW
-COINC   PSHS   D,X              ;SAVE STATE
+COINC:  PSHS   D,X              ;SAVE STATE
         LDB    #$02             ;2ND TOTALS(CENTER COIN)
         BRA    COIN             ;HANDLE BELOW
-COINL   PSHS   D,X              ;SAVE STATE
+COINL:  PSHS   D,X              ;SAVE STATE
         LDB    #$01             ;1ST TOTALS(LEFT COIN)
-COIN    JSR    AUD1             ;BUMP COUNT BY 1
+COIN:   JSR    AUD1             ;BUMP COUNT BY 1
         ASLB                    ;DOUBLE FOR CMOS
         LDX    #SLOT1M-2        ;POINT TO START-2
         ABX                     ;REMOVE OFFSET
@@ -637,7 +637,7 @@ COIN    JSR    AUD1             ;BUMP COUNT BY 1
         CMPA   ,S+              ;ENOUGH?
         BCC    COIN1            ;YES, GIVE IT
         PULS   D,X,PC           ;NOT ENOUGH SO FAR, BYE!!
-COIN1   LDX    #CUNITC          ;HOW MANY?
+COIN1:  LDX    #CUNITC          ;HOW MANY?
         JSR    RCBV             ;GET IT
         BSR    BCDBIN           ;CONVERT TO HEX
         BSR    DIVAB            ;SAVE REMAINDER IN B
@@ -652,7 +652,7 @@ COIN1   LDX    #CUNITC          ;HOW MANY?
         BEQ    COIN2            ;NO
         CLR    CUNITS           ;YES, RESET ANY EXTRA
         CLR    BUNITS
-COIN2   ADDA   ,S+              ;GET OTHER CREDITS EARNED
+COIN2:  ADDA   ,S+              ;GET OTHER CREDITS EARNED
         DAA                     ;HUMANIZE
         LDB    #$04             ;BUMP TOTPDC
         JSR    AUD              ;BY THE COUNT PAID FOR
@@ -661,14 +661,14 @@ COIN2   ADDA   ,S+              ;GET OTHER CREDITS EARNED
 *
 * DIVAB: A/B, REMAINDER IN B
 *
-DIVAB   PSHS   B                ;SAVE
+DIVAB:  PSHS   B                ;SAVE
         TSTB                    ;ANY?
         BNE    DIVAB0           ;YES, HANDLE
         CLRA                    ;NO,SET TO 0
         PULS   B,PC             ;CLEAN RETURN
-DIVAB0  EXG    A,B              ;FOR DAA
+DIVAB0: EXG    A,B              ;FOR DAA
         LDA    #$99             ;START-1
-DIVAB1  ADDA   #$01             ;NEXT
+DIVAB1: ADDA   #$01             ;NEXT
         DAA                     ;HUMANIZE
         SUBB   ,S               ;TAKE AWAY N
         BCC    DIVAB1           ;LOOP TILL OVERFLOW
@@ -677,13 +677,13 @@ DIVAB1  ADDA   #$01             ;NEXT
 *
 * BCDBIN: BCD=B, BINARY=B
 *
-BCDBIN  PSHS   A                ;SAVE STATE
+BCDBIN: PSHS   A                ;SAVE STATE
         EXG    A,B              ;MOVE B TO A FOR DAA
         CLRB                    ;SET COUNT TO ZERO
-BCDBN1  TSTA                    ;DONE?
+BCDBN1: TSTA                    ;DONE?
         BNE    BCDBN2           ;NO
         PULS   A,PC             ;CLEAN UP + GO
-BCDBN2  ADDA   #$99             ;SUBTRACT 1
+BCDBN2: ADDA   #$99             ;SUBTRACT 1
         DAA                     ;HUMANIZE
         INCB                    ;BUMP COUNTER
         BRA    BCDBN1           ;LOOP TILL A=0
@@ -691,7 +691,7 @@ BCDBN2  ADDA   #$99             ;SUBTRACT 1
 * RESET HIGH SCORES BACK TO DEFAULT+BACKUP HSTD
 * ALSO JAMS INTO RAM TABLE FOR TODAYS HSTD
 *
-RHSTD   PSHS   X,Y,D            ;SAVE STATE
+RHSTD:  PSHS   X,Y,D            ;SAVE STATE
         LDX    #DEFALT          ;GET SOURCE
         LDY    #CRHSTD          ;POINT TO DESTINATION
         LDB    #48              ;6X8 TO MOVE
@@ -701,11 +701,11 @@ RHSTD   PSHS   X,Y,D            ;SAVE STATE
 *
 * MOVE DEFALTS TO TODAYS HSTD AREA
 *
-RHSTDS_routine  PSHS   X,Y,D            ;SAVE STATE
+RHSTDS_routine: PSHS   X,Y,D            ;SAVE STATE
         LDY    #DEFALT          ;POINT TO DEFALTS
         LDX    #THSTAB          ;DESTINATION
         LDB    #48              ;6X8 TO MOVE
-RHSTD1  LDA    ,Y+              ;GET SOURCE
+RHSTD1: LDA    ,Y+              ;GET SOURCE
         JSR    WCAV             ;OUTPUT AS DOUBLE BYTE
         DECB                    ;DONE?
         BNE    RHSTD1           ;NO
@@ -713,7 +713,7 @@ RHSTD1  LDA    ,Y+              ;GET SOURCE
 *
 * AUDIT MESSAGES LITERALLY HERE FOR NOW
 *
-MSGAUD  FDB    A1,$1
+MSGAUD: FDB    A1,$1
         FDB    A2,$5
         FDB    A3,$9
         FDB    A4,$D
@@ -744,34 +744,34 @@ MSGAUD  FDB    A1,$1
 *
 * ACTUAL MESSAGES HERE
 *
-A1      FCC    "COINS LEFT/"
-A2      FCC    "COINS CENTER/"
-A3      FCC    "COINS RIGHT/"
-A4      FCC    "TOTAL PAID/"
-A5      FCC    "SHIPS WON/"
-A6      FCC    "TOTAL TIME/"
-A7      FCC    "TOTAL SHIPS/"
-A8      FCC    "BONUS SHIP LEVEL/"
-A9      FCC    "NUMBER OF SHIPS/"
-A10     FCC    "COINAGE SELECT/"
-A11     FCC    "LEFT COIN MULT/"
-A12     FCC    "CENTER COIN MULT/"
-A13     FCC    "RIGHT COIN MULT/"
-A14     FCC    "COINS FOR CREDIT/"
-A15     FCC    "COINS FOR BONUS/"
-A16     FCC    "MINIMUM COINS/"
-A17     FCC    "FREE PLAY/"
-A18     FCC    "GAME ADJUST 1/"
-A19     FCC    "GAME ADJUST 2/"
-A20     FCC    "GAME ADJUST 3/"
-A21     FCC    "GAME ADJUST 4/"
-A22     FCC    "GAME ADJUST 5/"
-A23     FCC    "GAME ADJUST 6/"
-A24     FCC    "GAME ADJUST 7/"
-A25     FCC    "GAME ADJUST 8/"
-A26     FCC    "GAME ADJUST 9/"
-A27     FCC    "GAME ADJUST 10/"
-A28     FCC    "SPECIAL FUNCTION/"
+A1:     FCC    "COINS LEFT/"
+A2:     FCC    "COINS CENTER/"
+A3:     FCC    "COINS RIGHT/"
+A4:     FCC    "TOTAL PAID/"
+A5:     FCC    "SHIPS WON/"
+A6:     FCC    "TOTAL TIME/"
+A7:     FCC    "TOTAL SHIPS/"
+A8:     FCC    "BONUS SHIP LEVEL/"
+A9:     FCC    "NUMBER OF SHIPS/"
+A10:    FCC    "COINAGE SELECT/"
+A11:    FCC    "LEFT COIN MULT/"
+A12:    FCC    "CENTER COIN MULT/"
+A13:    FCC    "RIGHT COIN MULT/"
+A14:    FCC    "COINS FOR CREDIT/"
+A15:    FCC    "COINS FOR BONUS/"
+A16:    FCC    "MINIMUM COINS/"
+A17:    FCC    "FREE PLAY/"
+A18:    FCC    "GAME ADJUST 1/"
+A19:    FCC    "GAME ADJUST 2/"
+A20:    FCC    "GAME ADJUST 3/"
+A21:    FCC    "GAME ADJUST 4/"
+A22:    FCC    "GAME ADJUST 5/"
+A23:    FCC    "GAME ADJUST 6/"
+A24:    FCC    "GAME ADJUST 7/"
+A25:    FCC    "GAME ADJUST 8/"
+A26:    FCC    "GAME ADJUST 9/"
+A27:    FCC    "GAME ADJUST 10/"
+A28:    FCC    "SPECIAL FUNCTION/"
 *
 * UPPER HALF CHECKBYTE
 *
@@ -779,7 +779,7 @@ A28     FCC    "SPECIAL FUNCTION/"
 *
 * DEFAULT HERE FOR NOW
 *
-DEFALT  FCB    $02,$12,$70      ;CRHSTD
+DEFALT: FCB    $02,$12,$70      ;CRHSTD
         FCC    "DRJ"
         FCB    $01,$83,$15      ;CRHST1
         FCC    "SAM"
@@ -795,7 +795,7 @@ DEFALT  FCB    $02,$12,$70      ;CRHSTD
         FCC    "SSR"
         FCB    $00,$60,$10      ;THSTD7
         FCC    "TMH"
-HSDEFE  ;EQU    *                ;END OF HIGH SCORE DEFAULTS
+HSDEFE: ;EQU    *                ;END OF HIGH SCORE DEFAULTS
         FCB    $00              ;DIPSW
         FCB    $5A              ;CMOSCK
         FCB    $01,$00          ;REPLAY @10,000
@@ -823,7 +823,7 @@ DEFSIZ  EQU    $47
 *
 * COINAGE SELECT TABLE
 *
-CSELCT  FCB    $01,$04,$01,$02,$04,$00 ;50C..3/$1.00
+CSELCT: FCB    $01,$04,$01,$02,$04,$00 ;50C..3/$1.00
         FCB    $06,$00,$01,$01,$00,$00 ;NEWNEW GERMAN
         FCB    $01,$04,$01,$01,$00,$00 ;25C
         FCB    $01,$16,$06,$02,$00,$00 ;NEW FRENCH
@@ -834,8 +834,8 @@ CSELCT  FCB    $01,$04,$01,$02,$04,$00 ;50C..3/$1.00
 *
 * COPYRIGHT
 *
-CRIGHT  FCC    "COPYRIGHT 1980 - WILLIAMS ELECTRONICS"
-ENDPGM  ;EQU    *
+CRIGHT: FCC    "COPYRIGHT 1980 - WILLIAMS ELECTRONICS"
+ENDPGM: ;EQU    *
         ;END  
 
 		org $cff0     ; Gaz: This was patched into defend.10. Removed patch and added FCB
